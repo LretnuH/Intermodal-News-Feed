@@ -15,6 +15,14 @@ exclude_keywords:
   - sponsored
   - webinar recording
   - podcast episode
+  # passenger rail and transit stories that the rail searches pick up
+  - amtrak
+  - passenger
+  - commuter
+  - ridership
+  - light rail
+  - subway
+  - metro
 
 # Stories matching these get a tag on the review page and sort higher.
 # Keep them specific: matching is whole-word, so "rail" won't match "trail".
@@ -66,8 +74,8 @@ sources:
   - name: Google News – intermodal
     url: https://news.google.com/rss/search?q=intermodal+when:2d&hl=en-US&gl=US&ceid=US:en
 
-  - name: Google News – drayage and chassis
-    url: https://news.google.com/rss/search?q=drayage+OR+%22chassis+pool%22+OR+%22intermodal+chassis%22+when:2d&hl=en-US&gl=US&ceid=US:en
+  - name: Google News – drayage
+    url: https://news.google.com/rss/search?q=drayage+when:3d&hl=en-US&gl=US&ceid=US:en
 
   - name: Google News – Class I railroads
     url: https://news.google.com/rss/search?q=%22Class+I%22+railroad+when:2d&hl=en-US&gl=US&ceid=US:en

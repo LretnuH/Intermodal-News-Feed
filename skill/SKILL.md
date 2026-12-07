@@ -1,11 +1,11 @@
 ---
 name: iana-daily-brief
-description: Turn story picks from the IANA Daily Brief story picker into email-ready HTML for HubSpot. Use when Hank pastes text starting "Build today's IANA Daily Brief" or asks to write or build the daily brief from picked stories.
+description: Turn story picks from the IANA Daily Brief story picker into email-ready HTML for HubSpot. Use when someone pastes text starting "Build today's IANA Daily Brief" or asks to write or build the daily brief from picked stories.
 ---
 
 # IANA Daily Brief writer
 
-Turn the picks copied from the story picker page into one block of HTML. Hank pastes it into the rich text module of the Daily Brief email in HubSpot (Advanced, then Source code). The HubSpot template already supplies the logo header, footer and unsubscribe link, so the output is the content block only.
+Turn the picks copied from the story picker page into one block of HTML. You paste it into the rich text module of the Daily Brief email in HubSpot (Advanced, then Source code). The HubSpot template already supplies the logo header, footer and unsubscribe link, so the output is the content block only.
 
 ## Input
 
@@ -37,7 +37,7 @@ If there are no picks, or the date is missing, ask for them. Never invent storie
    - **Only what the sources say.** No opinions, praise, predictions, or "why it matters" lines the source doesn't support. Attribute claims ("the railroad said", "according to FreightWaves"). Give figures exactly as reported, with their units and time period.
    - **IANA voice:** smart, concise, mode-neutral. Never favor one mode (rail, truck, ocean, port) over another. Say "intermodal freight community", not "logistics industry".
    - **Follow the picker's note** (for example "member impact" or "keep it to one line"), within these rules.
-4. **Name the sources.** Use the publication name without the section ("FreightWaves – Intermodal" becomes "FreightWaves"). Add " (subscription)" after JOC (Journal of Commerce), The Wall Street Journal, Bloomberg, Financial Times and Lloyd's List, and after any other source Hank says is paywalled. If a link is a google.com/url redirect, use the real address in its `url=` parameter.
+4. **Name the sources.** Use the publication name without the section ("FreightWaves – Intermodal" becomes "FreightWaves"). Add " (subscription)" after JOC (Journal of Commerce), The Wall Street Journal, Bloomberg, Financial Times and Lloyd's List, and after any other source the user says is paywalled. If a link is a google.com/url redirect, use the real address in its `url=` parameter.
 5. **Order:** the lead first, then the other picks in the order given.
 6. **Fill the template** below exactly:
    - Replace every `{{PLACEHOLDER}}`.
@@ -46,7 +46,7 @@ If there are no picks, or the date is missing, ask for them. Never invent storie
    - Escape `&`, `<` and `>` in text. Use `&rsquo;` for apostrophes in headlines and summaries.
    - Every link must be an absolute https URL.
    - No `<html>`, `<head>`, `<body>`, `<style>` or scripts.
-   - Don't add stories, commentary, IANA promotions or calls to action unless Hank asks.
+   - Don't add stories, commentary, IANA promotions or calls to action unless asked.
 
 ## Output, in this order
 
