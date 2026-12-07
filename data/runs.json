@@ -5,5 +5,12 @@
   "today": 3,
   "feeds_ok": 4,
   "feeds_total": 5
+ },
+ {
+  "at": "2026-12-07T15:53:40Z",
+  "stories": 36,
+  "today": 36,
+  "feeds_ok": 7,
+  "feeds_total": 7
  }
 ]
