@@ -193,6 +193,7 @@ def run(now: datetime, fixtures: Path | None) -> dict:
     run_stamp = iso(now)
     feed_status = []
     stories = []
+    added: set[str] = set()
 
     for source in config.get("sources", []):
         if source.get("active", True) is False:
@@ -212,6 +213,15 @@ def run(now: datetime, fixtures: Path | None) -> dict:
             if not title or not link:
                 continue
             summary = clean_text(entry.get("summary") or entry.get("description"))
+
+            # Aggregators such as Google News name the real publisher in <source>,
+            # add " - Publisher" to the headline, and repeat the headline as the summary.
+            src = entry.get("source")
+            publisher = clean_text(src.get("title")) if isinstance(src, dict) else ""
+            if publisher and title.endswith(f" - {publisher}"):
+                title = title[: -(len(publisher) + 3)].rstrip()
+            if summary and (summary.startswith(title) or summary == publisher):
+                summary = ""
             text = f"{title} {summary}"
             published = entry_date(entry)
 
@@ -223,6 +233,9 @@ def run(now: datetime, fixtures: Path | None) -> dict:
                 continue
 
             key = normalize_url(link)
+            if key in added:  # the same link from two searches
+                continue
+            added.add(key)
             record = seen.get(key)
             if record is None:
                 record = {"first_seen": run_stamp, "title": title[:140]}
@@ -237,7 +250,7 @@ def run(now: datetime, fixtures: Path | None) -> dict:
                     "id": hashlib.sha1(key.encode()).hexdigest()[:12],
                     "title": title,
                     "link": link,
-                    "source": name,
+                    "source": publisher or name,
                     "published": iso(published),
                     "first_seen": record["first_seen"],
                     "summary": truncate(summary, summary_chars),
@@ -260,7 +273,16 @@ def run(now: datetime, fixtures: Path | None) -> dict:
         s["batch"] = "today" if cutoff is None or parse_iso(s["first_seen"]) > cutoff else "earlier"
 
     # ----- group the same story from different outlets -----------------------
-    stories.sort(key=lambda s: (s["published"] or s["first_seen"]), reverse=True)
+    # The first story in a group becomes its headline: prefer a direct publisher
+    # link over a Google News redirect, then one with a summary, then the newest.
+    stories.sort(
+        key=lambda s: (
+            "news.google.com" not in s["link"],
+            bool(s["summary"]),
+            s["published"] or s["first_seen"],
+        ),
+        reverse=True,
+    )
     groups: list[dict] = []
     for s in stories:
         tokens = title_tokens(s["title"])

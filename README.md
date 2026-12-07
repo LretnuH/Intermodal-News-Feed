@@ -65,7 +65,12 @@ Edit `feeds.yaml` on GitHub (open it and click the pencil icon). You can:
 - give a broad source a `require_any` list, so only stories mentioning those words come through,
 - change `exclude_keywords` and `highlight_keywords` for every source.
 
-**Google Alerts** are the best way to add volume. At google.com/alerts, create an
+**Google News searches** supply most of the daily volume and need no login.
+Copy one of the `news.google.com/rss/search?q=...` entries in `feeds.yaml` and
+change the words after `q=`. The page shows each story's real publisher. Google
+News links open the publisher's page through a Google redirect.
+
+**Google Alerts** are another way to add volume, with direct links. At google.com/alerts, create an
 alert (for example `intermodal` or `drayage`). Under **Show options**, set
 **Deliver to** to **RSS feed**. Then click the RSS icon next to the alert and
 copy its address into `feeds.yaml`. Alerts need a Google login, so use a shared

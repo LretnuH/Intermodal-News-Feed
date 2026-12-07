@@ -52,11 +52,26 @@ sources:
     url: https://www.supplychaindive.com/feeds/topic/freight/
     require_any: [intermodal, rail, railroad, drayage, chassis, container, port]
 
-  # Not confirmed yet: the site refused an automated check. Leave it on and see
-  # whether the first run reads it; the review page reports any feed that fails.
+  # Railway Age blocks automated readers (HTTP 403 on Dec 7, 2026). Its stories
+  # still reach the page through the Google News searches below.
   - name: Railway Age
     url: https://www.railwayage.com/feed/
     require_any: [intermodal, container, drayage, chassis, port]
+    active: false
+
+  # Google News searches: no login needed, and they cover many publications at
+  # once, so they supply most of the daily volume. The page shows each story's
+  # real publisher. "when:2d" limits results to the last two days.
+  # Links go through news.google.com and open the publisher's page in a browser.
+  - name: Google News – intermodal
+    url: https://news.google.com/rss/search?q=intermodal+when:2d&hl=en-US&gl=US&ceid=US:en
+
+  - name: Google News – drayage and chassis
+    url: https://news.google.com/rss/search?q=drayage+OR+%22chassis+pool%22+OR+%22intermodal+chassis%22+when:2d&hl=en-US&gl=US&ceid=US:en
+
+  - name: Google News – Class I railroads
+    url: https://news.google.com/rss/search?q=%22Class+I%22+railroad+when:2d&hl=en-US&gl=US&ceid=US:en
+    require_any: [intermodal, rail, railroad, railway, freight]
 
   # Google Alerts: create an alert at google.com/alerts, set "Deliver to" to
   # "RSS feed", then copy the feed address here. One entry per alert.
