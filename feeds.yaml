@@ -1,0 +1,68 @@
+# IANA Daily Brief – feed list
+# Edit this file on GitHub (pencil icon) to add, pause or tune sources.
+# Changes take effect on the next run.
+
+settings:
+  # Drop stories older than this, even if a feed has only just started listing them.
+  max_age_days: 4
+  # Summaries on the review page are cut to this many characters.
+  summary_chars: 320
+  # How many days of stories the review page keeps under "Earlier this week".
+  keep_days: 5
+
+# Stories matching any of these words are dropped from every source.
+exclude_keywords:
+  - sponsored
+  - webinar recording
+  - podcast episode
+
+# Stories matching these get a tag on the review page and sort higher.
+# Keep them specific: matching is whole-word, so "rail" won't match "trail".
+highlight_keywords:
+  - intermodal
+  - drayage
+  - chassis
+  - container
+  - class i
+  - railroad
+  - port
+  - union pacific
+  - norfolk southern
+  - bnsf
+  - csx
+  - cpkc
+  - cn
+  - tariff
+  - iana
+
+sources:
+  # Dedicated intermodal feeds: low volume, high relevance, so no keyword filter.
+  - name: FreightWaves – Intermodal
+    url: https://www.freightwaves.com/news/category/news/intermodal/feed
+
+  - name: Progressive Railroading – Intermodal
+    url: https://www.progressiverailroading.com/intermodal/articlenewsrss.asp
+
+  # Broader feeds: only keep stories that mention at least one of these words.
+  - name: SupplyChainBrain – Rail & Intermodal
+    url: https://www.supplychainbrain.com/rss/topic/1144-rail-intermodal
+    require_any: [intermodal, rail, railroad, railway, drayage, chassis, container, port]
+
+  - name: Supply Chain Dive – Freight
+    url: https://www.supplychaindive.com/feeds/topic/freight/
+    require_any: [intermodal, rail, railroad, drayage, chassis, container, port]
+
+  # Not confirmed yet: the site refused an automated check. Leave it on and see
+  # whether the first run reads it; the review page reports any feed that fails.
+  - name: Railway Age
+    url: https://www.railwayage.com/feed/
+    require_any: [intermodal, container, drayage, chassis, port]
+
+  # Google Alerts: create an alert at google.com/alerts, set "Deliver to" to
+  # "RSS feed", then copy the feed address here. One entry per alert.
+  # - name: Google Alert – intermodal
+  #   url: https://www.google.com/alerts/feeds/XXXXXXXX/YYYYYYYY
+  # - name: Google Alert – drayage
+  #   url: https://www.google.com/alerts/feeds/XXXXXXXX/ZZZZZZZZ
+
+  # To pause a source without deleting it, add:  active: false

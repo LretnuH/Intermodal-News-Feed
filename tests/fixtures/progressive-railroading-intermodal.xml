@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel>
+<title>PR</title><link>https://example.com</link><description>Test fixture</description>
+<item><title>Example Terminal adds chassis pool capacity</title><link>https://example.com/pr/chassis-pool</link><guid>https://example.com/pr/chassis-pool</guid><pubDate>Thu, 03 Dec 2026 10:00:00 -0600</pubDate></item>
+</channel></rss>

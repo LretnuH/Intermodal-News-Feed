@@ -1,0 +1,335 @@
+"""IANA Daily Brief collector.
+
+Reads feeds.yaml, pulls every active feed, filters and groups the stories,
+remembers what it has already seen (data/seen.json), and writes
+site/candidates.json for the review page.
+
+Run locally:   python collect.py
+Test offline:  python collect.py --fixtures tests/fixtures --now 2026-12-07T11:00:00Z
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import html
+import json
+import re
+import sys
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from urllib.parse import parse_qs, urlencode, urlparse, urlunparse
+from zoneinfo import ZoneInfo
+
+import feedparser
+import requests
+import yaml
+
+ROOT = Path(__file__).resolve().parent
+EASTERN = ZoneInfo("America/New_York")
+USER_AGENT = (
+    "Mozilla/5.0 (compatible; IANA-Daily-Brief/1.0; "
+    "+https://www.intermodal.org) feedparser"
+)
+STOPWORDS = set(
+    "a an the and or of to in on for with at by from as is are was were be "
+    "after over into amid its it this that new says say said will".split()
+)
+TRACKING_PARAMS = ("utm_", "mc_", "fbclid", "gclid", "cmpid", "ocid")
+
+
+# ---------- helpers ----------------------------------------------------------
+
+def clean_text(raw: str | None) -> str:
+    """Strip HTML tags and entities, collapse whitespace."""
+    if not raw:
+        return ""
+    text = re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", raw, flags=re.S | re.I)
+    text = re.sub(r"<[^>]+>", " ", text)
+    text = html.unescape(text)
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def truncate(text: str, limit: int) -> str:
+    if len(text) <= limit:
+        return text
+    cut = text[:limit].rsplit(" ", 1)[0].rstrip(",;:-–—")
+    return cut + "…"
+
+
+def unwrap_link(link: str) -> str:
+    """Google Alerts wraps links as google.com/url?...&url=<real link>."""
+    parsed = urlparse(link)
+    if parsed.netloc.endswith("google.com") and parsed.path == "/url":
+        real = parse_qs(parsed.query).get("url")
+        if real:
+            return real[0]
+    return link
+
+
+def normalize_url(link: str) -> str:
+    """Key used to recognise the same story across runs."""
+    parsed = urlparse(link.strip())
+    query = [
+        (k, v)
+        for k, v in parse_qs(parsed.query, keep_blank_values=True).items()
+        if not k.lower().startswith(TRACKING_PARAMS)
+    ]
+    path = parsed.path.rstrip("/") or "/"
+    return urlunparse(
+        (
+            parsed.scheme.lower() or "https",
+            parsed.netloc.lower().removeprefix("www."),
+            path,
+            "",
+            urlencode(sorted(query), doseq=True),
+            "",
+        )
+    )
+
+
+def keyword_pattern(words: list[str]) -> re.Pattern | None:
+    words = [w.strip().lower() for w in words or [] if w and w.strip()]
+    if not words:
+        return None
+    alts = "|".join(re.escape(w) for w in sorted(words, key=len, reverse=True))
+    # whole words, with an optional plural ending
+    return re.compile(rf"\b(?:{alts})(?:s|es)?\b", re.I)
+
+
+def matched_words(words: list[str], text: str) -> list[str]:
+    """Which of the configured keywords appear in the text (as configured, not as written)."""
+    found = []
+    for w in words or []:
+        w = w.strip().lower()
+        if w and w not in found and re.search(rf"\b{re.escape(w)}(?:s|es)?\b", text, re.I):
+            found.append(w)
+    return found
+
+
+def title_tokens(title: str) -> set[str]:
+    words = re.findall(r"[a-z0-9]+", title.lower())
+    return {w for w in words if w not in STOPWORDS and len(w) > 2}
+
+
+def similar(a: set[str], b: set[str]) -> bool:
+    if not a or not b:
+        return False
+    overlap = len(a & b)
+    return overlap >= 3 and overlap / len(a | b) >= 0.45
+
+
+def entry_date(entry) -> datetime | None:
+    for key in ("published_parsed", "updated_parsed", "created_parsed"):
+        value = entry.get(key)
+        if value:
+            return datetime(*value[:6], tzinfo=timezone.utc)
+    return None
+
+
+def iso(dt: datetime | None) -> str | None:
+    return dt.astimezone(timezone.utc).isoformat().replace("+00:00", "Z") if dt else None
+
+
+def parse_iso(value: str | None) -> datetime | None:
+    if not value:
+        return None
+    return datetime.fromisoformat(value.replace("Z", "+00:00"))
+
+
+def load_json(path: Path, default):
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (FileNotFoundError, json.JSONDecodeError):
+        return default
+
+
+# ---------- fetching ---------------------------------------------------------
+
+def fetch_feed(source: dict, fixtures: Path | None):
+    """Return (parsed feed, error message or None)."""
+    try:
+        if fixtures:
+            slug = re.sub(r"[^a-z0-9]+", "-", source["name"].lower()).strip("-")
+            path = fixtures / f"{slug}.xml"
+            if not path.exists():
+                return None, "no fixture file"
+            content = path.read_bytes()
+        else:
+            resp = requests.get(
+                source["url"],
+                headers={"User-Agent": USER_AGENT, "Accept": "application/rss+xml, application/atom+xml, application/xml, text/xml, */*"},
+                timeout=25,
+            )
+            if resp.status_code >= 400:
+                return None, f"HTTP {resp.status_code}"
+            content = resp.content
+        parsed = feedparser.parse(content)
+        if not parsed.entries and parsed.bozo:
+            return None, f"couldn't read the feed ({type(parsed.bozo_exception).__name__})"
+        return parsed, None
+    except requests.RequestException as exc:
+        return None, type(exc).__name__
+    except Exception as exc:  # keep one bad feed from stopping the run
+        return None, f"{type(exc).__name__}: {exc}"[:120]
+
+
+# ---------- main -------------------------------------------------------------
+
+def run(now: datetime, fixtures: Path | None) -> dict:
+    config = yaml.safe_load((ROOT / "feeds.yaml").read_text(encoding="utf-8"))
+    settings = config.get("settings", {})
+    max_age = timedelta(days=settings.get("max_age_days", 4))
+    keep = timedelta(days=settings.get("keep_days", 5))
+    summary_chars = settings.get("summary_chars", 320)
+    exclude = keyword_pattern(config.get("exclude_keywords", []))
+    highlight_words = config.get("highlight_keywords", [])
+
+    data_dir = ROOT / "data"
+    data_dir.mkdir(exist_ok=True)
+    seen = load_json(data_dir / "seen.json", {})
+    runs = load_json(data_dir / "runs.json", [])
+
+    run_stamp = iso(now)
+    feed_status = []
+    stories = []
+
+    for source in config.get("sources", []):
+        if source.get("active", True) is False:
+            continue
+        name = source["name"]
+        parsed, error = fetch_feed(source, fixtures)
+        if error:
+            feed_status.append({"source": name, "ok": False, "error": error, "new": 0})
+            print(f"  ✗ {name}: {error}")
+            continue
+
+        require = keyword_pattern(source.get("require_any", []))
+        new_count = 0
+        for entry in parsed.entries:
+            title = clean_text(entry.get("title"))
+            link = unwrap_link(entry.get("link") or "")
+            if not title or not link:
+                continue
+            summary = clean_text(entry.get("summary") or entry.get("description"))
+            text = f"{title} {summary}"
+            published = entry_date(entry)
+
+            if published and now - published > max_age:
+                continue
+            if exclude and exclude.search(text):
+                continue
+            if require and not require.search(text):
+                continue
+
+            key = normalize_url(link)
+            record = seen.get(key)
+            if record is None:
+                record = {"first_seen": run_stamp, "title": title[:140]}
+                seen[key] = record
+                new_count += 1
+            first_seen = parse_iso(record["first_seen"])
+            if now - first_seen > keep:
+                continue
+
+            stories.append(
+                {
+                    "id": hashlib.sha1(key.encode()).hexdigest()[:12],
+                    "title": title,
+                    "link": link,
+                    "source": name,
+                    "published": iso(published),
+                    "first_seen": record["first_seen"],
+                    "summary": truncate(summary, summary_chars),
+                    "tags": matched_words(highlight_words, text),
+                }
+            )
+        feed_status.append({"source": name, "ok": True, "error": None, "new": new_count})
+        print(f"  ✓ {name}: {len(parsed.entries)} items, {new_count} new")
+
+    # ----- which stories count as "today" ------------------------------------
+    # Today = first seen after the last run that happened on an earlier
+    # (Eastern) calendar day. Monday therefore picks up the whole weekend,
+    # and a second run later the same day adds to today rather than resetting it.
+    today_et = now.astimezone(EASTERN).date()
+    earlier_runs = [
+        parse_iso(r["at"]) for r in runs if parse_iso(r["at"]).astimezone(EASTERN).date() < today_et
+    ]
+    cutoff = max(earlier_runs) if earlier_runs else None
+    for s in stories:
+        s["batch"] = "today" if cutoff is None or parse_iso(s["first_seen"]) > cutoff else "earlier"
+
+    # ----- group the same story from different outlets -----------------------
+    stories.sort(key=lambda s: (s["published"] or s["first_seen"]), reverse=True)
+    groups: list[dict] = []
+    for s in stories:
+        tokens = title_tokens(s["title"])
+        home = next((g for g in groups if similar(tokens, g["_tokens"])), None)
+        if home:
+            home["also"].append({"source": s["source"], "link": s["link"], "title": s["title"]})
+            home["tags"] = sorted(set(home["tags"]) | set(s["tags"]))
+            if s["batch"] == "today":
+                home["batch"] = "today"
+            if not home["summary"] and s["summary"]:
+                home["summary"] = s["summary"]
+            home["_tokens"] |= tokens
+        else:
+            groups.append({**s, "also": [], "_tokens": set(tokens)})
+
+    for g in groups:
+        g.pop("_tokens")
+    groups.sort(
+        key=lambda g: (
+            g["batch"] == "today",
+            len(g["also"]),
+            len(g["tags"]),
+            g["published"] or g["first_seen"],
+        ),
+        reverse=True,
+    )
+
+    # ----- save state --------------------------------------------------------
+    seen = {k: v for k, v in seen.items() if now - parse_iso(v["first_seen"]) <= timedelta(days=30)}
+    (data_dir / "seen.json").write_text(json.dumps(seen, indent=1, sort_keys=True), encoding="utf-8")
+    runs.append(
+        {
+            "at": run_stamp,
+            "stories": len(groups),
+            "today": sum(g["batch"] == "today" for g in groups),
+            "feeds_ok": sum(f["ok"] for f in feed_status),
+            "feeds_total": len(feed_status),
+        }
+    )
+    (data_dir / "runs.json").write_text(json.dumps(runs[-60:], indent=1), encoding="utf-8")
+
+    output = {
+        "generated_at": run_stamp,
+        "date_label": now.astimezone(EASTERN).strftime("%A, %B %-d, %Y"),
+        "date_key": today_et.isoformat(),
+        "feeds": feed_status,
+        "stories": groups,
+    }
+    site_dir = ROOT / "site"
+    site_dir.mkdir(exist_ok=True)
+    (site_dir / "candidates.json").write_text(json.dumps(output, indent=1), encoding="utf-8")
+    return output
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--fixtures", type=Path, help="read feeds from local XML files instead of the web")
+    parser.add_argument("--now", help="pretend the run happens at this UTC time (ISO 8601), for testing")
+    args = parser.parse_args()
+    now = parse_iso(args.now) if args.now else datetime.now(timezone.utc).replace(microsecond=0)
+
+    print(f"Collecting stories at {iso(now)}")
+    out = run(now, args.fixtures)
+    ok = sum(f["ok"] for f in out["feeds"])
+    today = sum(s["batch"] == "today" for s in out["stories"])
+    print(f"Done: {ok}/{len(out['feeds'])} feeds read, {today} new stories today, {len(out['stories'])} on the page.")
+    # Fail the run only if every feed failed, so one bad source never blocks the page.
+    return 0 if ok or not out["feeds"] else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

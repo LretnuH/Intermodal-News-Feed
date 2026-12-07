@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel>
+<title>SCD</title><link>https://example.com</link><description>Test fixture</description>
+<item><title>How to choose a 3PL provider for warehousing</title><link>https://example.com/scd/3pl</link><guid>https://example.com/scd/3pl</guid><pubDate>Thu, 03 Dec 2026 10:00:00 -0500</pubDate><description><![CDATA[A warehousing explainer.]]></description></item>
+<item><title>Drayage rates edge up as import surge continues</title><link>https://example.com/scd/drayage-rates</link><guid>https://example.com/scd/drayage-rates</guid><pubDate>Fri, 04 Dec 2026 07:00:00 -0500</pubDate><description><![CDATA[Drayage rates rose for the third straight week, according to a new index.]]></description></item>
+</channel></rss>

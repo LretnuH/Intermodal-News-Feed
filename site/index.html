@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>IANA Daily Brief · Story picker</title>
+<link rel="icon" href="data:,">
+<style>
+  :root {
+    --navy: #002d72; --blue: #0e87c9; --green: #35a348;
+    --ink: #2b2d2f; --body: #444648; --muted: #6f7275; --line: #dfe2e5;
+    --bg: #f4f6f8; --card: #ffffff; --pick: #e8f3fb;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--body);
+    font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  a { color: var(--navy); }
+  header { background: var(--navy); color: #fff; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+  header .wrap { padding-top: 22px; padding-bottom: 20px; }
+  header h1 { margin: 0; font-size: 22px; letter-spacing: .2px; }
+  header h1 span { color: #9fd3f0; font-weight: 500; }
+  header .date { margin-top: 2px; font-size: 15px; color: #dbe6f5; }
+  .status { margin-top: 10px; font-size: 13px; color: #c3d3ea; }
+  .status details { display: inline; }
+  .status summary { cursor: pointer; display: inline; color: #ffd8c9; }
+  .status ul { margin: 6px 0 0; padding-left: 18px; }
+  .toolbar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 18px 0 6px; }
+  .toolbar input, .toolbar select { font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); }
+  .toolbar input { flex: 1 1 240px; }
+  .toolbar .count { color: var(--muted); font-size: 13px; }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .8px; color: var(--muted); margin: 22px 0 10px; }
+  details.earlier > summary { cursor: pointer; list-style: none; }
+  details.earlier > summary::-webkit-details-marker { display: none; }
+  details.earlier > summary h2::after { content: " ▸"; }
+  details.earlier[open] > summary h2::after { content: " ▾"; }
+  .card { display: grid; grid-template-columns: 34px 1fr; gap: 6px 12px; background: var(--card);
+    border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; margin-bottom: 10px; }
+  .card.picked { background: var(--pick); border-color: var(--blue); box-shadow: inset 4px 0 0 var(--blue); }
+  .card.lead { box-shadow: inset 4px 0 0 var(--green); border-color: var(--green); }
+  .card input[type=checkbox] { width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--navy); cursor: pointer; }
+  .title { font-size: 16.5px; font-weight: 650; line-height: 1.35; color: var(--ink); text-decoration: none; }
+  .title:hover { text-decoration: underline; }
+  .meta { font-size: 13px; color: var(--muted); margin-top: 3px; }
+  .meta .src { color: var(--navy); font-weight: 600; }
+  .tags { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 5px; }
+  .tag { font-size: 11.5px; padding: 1px 8px; border-radius: 999px; background: #eef1f4; color: #4a4d50; }
+  .tag.multi { background: #e3f2e5; color: #20652b; font-weight: 600; }
+  .summary { margin: 7px 0 0; color: var(--body); }
+  .summary.none { color: var(--muted); font-style: italic; }
+  .also { margin-top: 6px; font-size: 13px; color: var(--muted); }
+  .also a { color: var(--muted); }
+  .controls { grid-column: 2; display: none; gap: 10px; align-items: center; margin-top: 8px; flex-wrap: wrap; }
+  .picked .controls { display: flex; }
+  .controls button { font: inherit; font-size: 13px; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--ink); cursor: pointer; }
+  .controls button.on { background: var(--green); border-color: var(--green); color: #fff; font-weight: 600; }
+  .controls input { flex: 1 1 260px; font: inherit; font-size: 13.5px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; }
+  .empty { background: #fff; border: 1px dashed var(--line); border-radius: 10px; padding: 18px; color: var(--muted); }
+  .bar { position: sticky; bottom: 0; background: rgba(255,255,255,.97); border-top: 1px solid var(--line); margin-top: 26px; }
+  .bar .wrap { display: flex; gap: 10px; align-items: center; padding-top: 12px; padding-bottom: 12px; flex-wrap: wrap; }
+  .bar .picked-count { flex: 1; color: var(--ink); font-weight: 600; }
+  .bar .picked-count small { display: block; font-weight: 400; color: var(--muted); font-size: 12.5px; }
+  .btn { font: inherit; font-weight: 600; padding: 9px 16px; border-radius: 8px; border: 1px solid var(--navy); cursor: pointer; }
+  .btn.primary { background: var(--navy); color: #fff; }
+  .btn.primary:disabled { opacity: .45; cursor: default; }
+  .btn.ghost { background: #fff; color: var(--navy); }
+  .toast { position: fixed; left: 50%; bottom: 84px; transform: translateX(-50%); background: var(--ink); color: #fff;
+    padding: 10px 16px; border-radius: 8px; font-size: 14px; opacity: 0; transition: opacity .2s; pointer-events: none; }
+  .toast.show { opacity: 1; }
+  textarea.fallback { width: 100%; height: 220px; margin-top: 10px; font: 12.5px/1.45 ui-monospace, Menlo, Consolas, monospace; display: none; }
+  footer { color: var(--muted); font-size: 12.5px; padding: 6px 0 30px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>IANA Daily Brief <span>· story picker</span></h1>
+    <div class="date" id="date">Loading…</div>
+    <div class="status" id="status"></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="toolbar">
+    <input id="search" type="search" placeholder="Search headlines and summaries" aria-label="Search stories">
+    <select id="source" aria-label="Filter by source"><option value="">All sources</option></select>
+    <span class="count" id="count"></span>
+  </div>
+
+  <section>
+    <h2 id="today-h">New today</h2>
+    <div id="today"></div>
+  </section>
+
+  <details class="earlier" id="earlier-wrap">
+    <summary><h2 id="earlier-h">Earlier this week</h2></summary>
+    <div id="earlier"></div>
+  </details>
+
+  <textarea class="fallback" id="fallback" readonly aria-label="Picks text to copy"></textarea>
+  <footer>Tick the stories to run, mark one as the lead, add a note if a story needs a particular angle, then copy the picks and paste them into Claude. Picks are saved in this browser until the next day's list.</footer>
+</main>
+
+<div class="bar">
+  <div class="wrap">
+    <div class="picked-count" id="picked-count">0 picked<small>Pick 5–8 stories</small></div>
+    <button class="btn ghost" id="clear" type="button">Clear</button>
+    <button class="btn primary" id="copy" type="button" disabled>Copy picks for Claude</button>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  const ET = 'America/New_York';
+  const fmtDay = new Intl.DateTimeFormat('en-US', { timeZone: ET, month: 'short', day: 'numeric' });
+  const fmtTime = new Intl.DateTimeFormat('en-US', { timeZone: ET, hour: 'numeric', minute: '2-digit' });
+  const fmtFull = new Intl.DateTimeFormat('en-US', { timeZone: ET, month: 'short', day: 'numeric', year: 'numeric' });
+  const $ = id => document.getElementById(id);
+  let data = null, state = { picks: {}, lead: null }, storeKey = null;
+
+  // ---- saved picks (per browser, per day) ----
+  const load = () => { try { const s = JSON.parse(localStorage.getItem(storeKey)); if (s && s.picks) state = s; } catch (e) {} };
+  const save = () => { try { localStorage.setItem(storeKey, JSON.stringify(state)); } catch (e) {} };
+
+  const el = (tag, attrs = {}, ...kids) => {
+    const n = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      if (k === 'class') n.className = v;
+      else if (k === 'text') n.textContent = v;
+      else if (k.startsWith('on')) n.addEventListener(k.slice(2), v);
+      else n.setAttribute(k, v);
+    }
+    kids.flat(Infinity).forEach(c => c != null && c !== '' && n.append(c));
+    return n;
+  };
+  const safeHref = u => /^https?:\/\//i.test(u || '') ? u : '#';
+  const when = iso => {
+    if (!iso) return 'date not given';
+    const d = new Date(iso);
+    return `${fmtDay.format(d)}, ${fmtTime.format(d).toLowerCase()} ET`;
+  };
+
+  function card(s) {
+    const picked = !!state.picks[s.id];
+    const isLead = state.lead === s.id;
+    const box = el('input', { type: 'checkbox', 'aria-label': 'Include: ' + s.title });
+    box.checked = picked;
+    box.addEventListener('change', () => {
+      if (box.checked) state.picks[s.id] = { note: '' };
+      else { delete state.picks[s.id]; if (state.lead === s.id) state.lead = null; }
+      save(); render();
+    });
+
+    const tags = s.tags.map(t => el('span', { class: 'tag', text: t }));
+    if (s.also.length) tags.unshift(el('span', { class: 'tag multi', text: `${s.also.length + 1} outlets` }));
+
+    const also = s.also.length
+      ? el('div', { class: 'also' }, 'Also covered by: ',
+          s.also.map((a, i) => [i ? ', ' : '', el('a', { href: safeHref(a.link), target: '_blank', rel: 'noopener', text: a.source })]))
+      : null;
+
+    const leadBtn = el('button', { type: 'button', class: isLead ? 'on' : '', text: isLead ? '★ Lead story' : '☆ Make lead',
+      onclick: () => { state.lead = isLead ? null : s.id; save(); render(); } });
+    const note = el('input', { type: 'text', placeholder: 'Optional note for Claude, e.g. "member impact" or "keep it short"', 'aria-label': 'Note' });
+    note.value = (state.picks[s.id] || {}).note || '';
+    note.addEventListener('input', () => { if (state.picks[s.id]) { state.picks[s.id].note = note.value; save(); } });
+
+    return el('article', { class: 'card' + (picked ? ' picked' : '') + (isLead ? ' lead' : '') },
+      box,
+      el('div', {},
+        el('a', { class: 'title', href: safeHref(s.link), target: '_blank', rel: 'noopener', text: s.title }),
+        el('div', { class: 'meta' }, el('span', { class: 'src', text: s.source }), ' · ', when(s.published)),
+        tags.length ? el('div', { class: 'tags' }, tags) : null,
+        el('p', { class: 'summary' + (s.summary ? '' : ' none'), text: s.summary || 'No summary in the feed. Open the story to check it.' }),
+        also),
+      el('div', { class: 'controls' }, leadBtn, note));
+  }
+
+  function render() {
+    const q = $('search').value.trim().toLowerCase();
+    const src = $('source').value;
+    const match = s => (!src || s.source === src || s.also.some(a => a.source === src)) &&
+      (!q || (s.title + ' ' + s.summary + ' ' + s.tags.join(' ')).toLowerCase().includes(q));
+    const shown = data.stories.filter(match);
+    const today = shown.filter(s => s.batch === 'today');
+    const earlier = shown.filter(s => s.batch !== 'today');
+
+    $('today').replaceChildren(...(today.length ? today.map(card)
+      : [el('div', { class: 'empty', text: q || src ? 'No new stories match your search.'
+          : 'No new stories yet today. If the morning run hasn’t happened, open the repository’s Actions tab, choose “Collect stories” and click “Run workflow.”' })]));
+    $('earlier').replaceChildren(...earlier.map(card));
+    $('today-h').textContent = `New today (${today.length})`;
+    $('earlier-h').textContent = `Earlier this week (${earlier.length})`;
+    $('earlier-wrap').style.display = earlier.length ? '' : 'none';
+    $('count').textContent = `${shown.length} of ${data.stories.length} stories`;
+
+    const ids = Object.keys(state.picks).filter(id => data.stories.some(s => s.id === id));
+    const lead = data.stories.find(s => s.id === state.lead);
+    $('picked-count').replaceChildren(`${ids.length} picked`,
+      el('small', { text: lead ? 'Lead: ' + lead.title : (ids.length ? 'Tip: mark one as the lead' : 'Pick 5–8 stories') }));
+    $('copy').disabled = ids.length === 0;
+  }
+
+  function picksText() {
+    const picked = data.stories.filter(s => state.picks[s.id]);
+    picked.sort((a, b) => (b.id === state.lead) - (a.id === state.lead));
+    const lines = ["Build today's IANA Daily Brief from these picks.", `Date: ${data.date_label}`, ''];
+    picked.forEach((s, i) => {
+      lines.push(`${i + 1}. ${s.id === state.lead ? 'LEAD — ' : ''}${s.title}`);
+      lines.push(`   Source: ${s.source.replace(/ – .*/, '')} · Published ${s.published ? fmtFull.format(new Date(s.published)) : 'date not given'}`);
+      lines.push(`   Link: ${s.link}`);
+      if (s.also.length) lines.push(`   Also covered by: ${s.also.map(a => `${a.source.replace(/ – .*/, '')} (${a.link})`).join('; ')}`);
+      lines.push(`   Feed summary: ${s.summary || '(none in the feed)'}`);
+      const note = (state.picks[s.id].note || '').trim();
+      if (note) lines.push(`   Note: ${note}`);
+      lines.push('');
+    });
+    return lines.join('\n').trim() + '\n';
+  }
+
+  function toast(msg) {
+    const t = $('toast'); t.textContent = msg; t.classList.add('show');
+    clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 2600);
+  }
+
+  $('copy').addEventListener('click', async () => {
+    const text = picksText();
+    try {
+      await navigator.clipboard.writeText(text);
+      toast('Copied. Paste it into Claude.');
+      $('fallback').style.display = 'none';
+    } catch (e) {
+      const f = $('fallback'); f.value = text; f.style.display = 'block'; f.focus(); f.select();
+      toast('Press Ctrl+C (or ⌘C) to copy the selected text.');
+    }
+  });
+  $('clear').addEventListener('click', () => {
+    if (!Object.keys(state.picks).length || confirm('Clear all picks for today?')) {
+      state = { picks: {}, lead: null }; save(); render();
+    }
+  });
+  $('search').addEventListener('input', render);
+  $('source').addEventListener('change', render);
+
+  fetch('candidates.json', { cache: 'no-store' })
+    .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(d => {
+      data = d;
+      storeKey = 'iana-brief-picks:' + d.date_key;
+      load();
+      $('date').textContent = d.date_label;
+      const ok = d.feeds.filter(f => f.ok).length, bad = d.feeds.filter(f => !f.ok);
+      const gen = new Date(d.generated_at);
+      const status = [`Updated ${fmtDay.format(gen)}, ${fmtTime.format(gen).toLowerCase()} ET · ${ok} of ${d.feeds.length} feeds read`];
+      $('status').replaceChildren(status[0], bad.length
+        ? el('span', {}, ' · ', el('details', {}, el('summary', { text: `${bad.length} failed` }),
+            el('ul', {}, bad.map(f => el('li', { text: `${f.source}: ${f.error}` })))))
+        : '');
+      const sources = [...new Set(d.stories.flatMap(s => [s.source, ...s.also.map(a => a.source)]))].sort();
+      sources.forEach(s => $('source').append(el('option', { value: s, text: s })));
+      render();
+    })
+    .catch(err => {
+      $('date').textContent = 'Couldn’t load today’s stories';
+      $('today').replaceChildren(el('div', { class: 'empty', text: 'The story list hasn’t been generated yet (' + err.message + '). Run the “Collect stories” workflow from the repository’s Actions tab.' }));
+      $('earlier-wrap').style.display = 'none';
+    });
+})();
+</script>
+</body>
+</html>

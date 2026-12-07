@@ -1,0 +1,48 @@
+<!-- IANA Daily Brief: content block for a HubSpot rich text module.
+     The HubSpot email template supplies the logo header, footer and unsubscribe link.
+     Placeholders are in {{DOUBLE_BRACES}}. Repeat the STORY block once per story.
+     Delete the ALSO span when a story has no other outlets. -->
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;border-collapse:collapse;font-family:Roboto,Arial,Helvetica,sans-serif;">
+  <tr>
+    <td style="padding:0 0 2px 0;font-size:24px;line-height:30px;font-weight:bold;color:#002d72;">IANA Daily Brief</td>
+  </tr>
+  <tr>
+    <td style="padding:0 0 14px 0;font-size:14px;line-height:20px;color:#6f7275;">{{DATE}} &middot; Today&rsquo;s intermodal news, selected by IANA</td>
+  </tr>
+  <tr>
+    <td style="border-top:3px solid #0e87c9;font-size:1px;line-height:1px;">&nbsp;</td>
+  </tr>
+
+  <!-- LEAD STORY -->
+  <tr>
+    <td style="padding:20px 0 6px 0;font-size:12px;line-height:16px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;color:#35a348;">Top story</td>
+  </tr>
+  <tr>
+    <td style="padding:0 0 8px 0;font-size:21px;line-height:27px;font-weight:bold;"><a href="{{LEAD_LINK}}" style="color:#002d72;text-decoration:none;">{{LEAD_HEADLINE}}</a></td>
+  </tr>
+  <tr>
+    <td style="padding:0 0 10px 0;font-size:16px;line-height:24px;color:#444648;">{{LEAD_SUMMARY}}</td>
+  </tr>
+  <tr>
+    <td style="padding:0 0 22px 0;font-size:14px;line-height:20px;"><a href="{{LEAD_LINK}}" style="color:#0e87c9;font-weight:bold;text-decoration:none;">Read at {{LEAD_SOURCE}}&nbsp;&rarr;</a><span style="color:#6f7275;">&nbsp;&nbsp;&middot;&nbsp; Also covered by {{LEAD_ALSO}}</span></td>
+  </tr>
+
+  <!-- MORE STORIES -->
+  <tr>
+    <td style="border-top:1px solid #dfe2e5;padding:20px 0 2px 0;font-size:12px;line-height:16px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;color:#6f7275;">More intermodal news</td>
+  </tr>
+
+  <!-- STORY START -->
+  <tr>
+    <td style="padding:14px 0 14px 0;border-bottom:1px solid #dfe2e5;">
+      <p style="margin:0 0 6px 0;font-size:17px;line-height:23px;font-weight:bold;"><a href="{{LINK}}" style="color:#002d72;text-decoration:none;">{{HEADLINE}}</a></p>
+      <p style="margin:0 0 6px 0;font-size:15px;line-height:22px;color:#444648;">{{SUMMARY}}</p>
+      <p style="margin:0;font-size:13px;line-height:19px;"><a href="{{LINK}}" style="color:#0e87c9;font-weight:bold;text-decoration:none;">Read at {{SOURCE}}&nbsp;&rarr;</a><span style="color:#6f7275;">&nbsp;&nbsp;&middot;&nbsp; Also covered by {{ALSO}}</span></p>
+    </td>
+  </tr>
+  <!-- STORY END -->
+
+  <tr>
+    <td style="padding:18px 0 0 0;font-size:12px;line-height:18px;color:#6f7275;">IANA compiles the Daily Brief from public news sources. Including a story doesn&rsquo;t mean IANA endorses it or the views in it. Sources marked &ldquo;subscription&rdquo; may require a subscription to read.</td>
+  </tr>
+</table>

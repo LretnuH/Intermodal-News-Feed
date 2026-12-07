@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel>
+<title>SCB</title><link>https://example.com</link><description>Test fixture</description>
+<item><title>Sample Carrier, Example Rail partner on new intermodal lane</title><link>https://example.com/scb/sample-example-lane</link><guid>https://example.com/scb/sample-example-lane</guid><pubDate>Thu, 03 Dec 2026 18:00:00 +0000</pubDate><description><![CDATA[The two companies will offer weekly intermodal capacity from Chicago to Dallas.]]></description></item>
+<item><title>Two insurance mutuals merge to widen maritime coverage</title><link>https://example.com/scb/insurance</link><guid>https://example.com/scb/insurance</guid><pubDate>Fri, 04 Dec 2026 09:00:00 +0000</pubDate><description><![CDATA[An insurance story about maritime coverage.]]></description></item>
+<item><title>Example Port reports record November container volumes</title><link>https://example.com/scb/port-record</link><guid>https://example.com/scb/port-record</guid><pubDate>Fri, 04 Dec 2026 08:30:00 +0000</pubDate><description><![CDATA[Example Port moved more containers in November than in any prior month, driven by imports ahead of tariff changes.]]></description></item>
+</channel></rss>

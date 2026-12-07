@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel>
+<title>FW Intermodal</title><link>https://example.com</link><description>Test fixture</description>
+<item><title>Example Rail and Sample Carrier launch new domestic intermodal service</title><link>https://example.com/fw/example-rail-sample-carrier-service?utm_source=rss</link><guid>https://example.com/fw/example-rail-sample-carrier-service?utm_source=rss</guid><pubDate>Thu, 03 Dec 2026 15:10:00 +0000</pubDate><description><![CDATA[<p>Example Rail and Sample Carrier said Thursday they will run a <b>new weekly</b> intermodal service between Chicago &amp; Dallas starting in January.</p><p>Full article text continues here...</p>]]></description></item>
+<item><title>Sponsored: Five ways to cut detention costs</title><link>https://example.com/fw/sponsored-detention</link><guid>https://example.com/fw/sponsored-detention</guid><pubDate>Thu, 03 Dec 2026 12:00:00 +0000</pubDate><description><![CDATA[Sponsored content.]]></description></item>
+<item><title>Old news: Q2 intermodal volumes recap</title><link>https://example.com/fw/old</link><guid>https://example.com/fw/old</guid><pubDate>Mon, 23 Nov 2026 12:00:00 +0000</pubDate><description><![CDATA[An older story that should be dropped.]]></description></item>
+</channel></rss>
