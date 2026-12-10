@@ -27,6 +27,10 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent
 EASTERN = ZoneInfo("America/New_York")
+BROWSER_AGENT = (
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+    "(KHTML, like Gecko) Chrome/131.0 Safari/537.36 IANA-Daily-Brief"
+)
 USER_AGENT = (
     "Mozilla/5.0 (compatible; IANA-Daily-Brief/1.0; "
     "+https://www.intermodal.org) feedparser"
@@ -58,11 +62,16 @@ def truncate(text: str, limit: int) -> str:
 
 
 def unwrap_link(link: str) -> str:
-    """Google Alerts wraps links as google.com/url?...&url=<real link>."""
+    """Google Alerts (google.com/url?...&url=) and Bing News
+    (bing.com/news/apiclick.aspx?...&url=) put the real link in a url= parameter."""
     parsed = urlparse(link)
-    if parsed.netloc.endswith("google.com") and parsed.path == "/url":
+    host = parsed.netloc.lower()
+    wrapped = (host.endswith("google.com") and parsed.path == "/url") or (
+        host.endswith("bing.com") and "apiclick" in parsed.path.lower()
+    )
+    if wrapped:
         real = parse_qs(parsed.query).get("url")
-        if real:
+        if real and real[0].startswith("http"):
             return real[0]
     return link
 
@@ -144,6 +153,63 @@ def load_json(path: Path, default):
         return default
 
 
+# ---------- summaries from the publisher's page ------------------------------
+
+META_PATTERNS = [
+    re.compile(r'<meta[^>]+(?:property|name)=["\'](?:og:description|description|twitter:description)["\'][^>]*>', re.I),
+]
+
+
+def page_description(url: str) -> str:
+    """The short description a publisher writes for its own article (its meta tags)."""
+    try:
+        resp = requests.get(
+            url,
+            headers={"User-Agent": BROWSER_AGENT, "Accept": "text/html"},
+            timeout=12,
+        )
+        if resp.status_code >= 400 or "html" not in resp.headers.get("content-type", ""):
+            return ""
+        head = resp.text[:200_000]
+    except requests.RequestException:
+        return ""
+    best = ""
+    for tag in META_PATTERNS[0].findall(head):
+        m = re.search(r'content\s*=\s*(["\'])(.*?)\1', tag, re.I | re.S)
+        text = clean_text(m.group(2)) if m else ""
+        if len(text) > len(best):
+            best = text
+    return best
+
+
+def add_missing_summaries(stories: list[dict], seen: dict, limit: int) -> int:
+    """Fill in summaries for direct links that arrived without one. Results are
+    cached in seen.json, so each article is fetched at most once."""
+    todo = []
+    for s in stories:
+        record = seen.get(s["key"], {})
+        if s["summary"]:
+            continue
+        if "desc" in record:
+            s["summary"] = record["desc"]
+        elif "news.google.com" not in s["link"]:
+            todo.append(s)
+    todo = todo[:limit]
+    if not todo:
+        return 0
+    from concurrent.futures import ThreadPoolExecutor
+
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        results = list(pool.map(lambda s: page_description(s["link"]), todo))
+    filled = 0
+    for s, desc in zip(todo, results):
+        seen[s["key"]]["desc"] = desc
+        if desc:
+            s["summary"] = desc
+            filled += 1
+    return filled
+
+
 # ---------- fetching ---------------------------------------------------------
 
 def fetch_feed(source: dict, fixtures: Path | None):
@@ -218,6 +284,8 @@ def run(now: datetime, fixtures: Path | None) -> dict:
             # add " - Publisher" to the headline, and repeat the headline as the summary.
             src = entry.get("source")
             publisher = clean_text(src.get("title")) if isinstance(src, dict) else ""
+            publisher = publisher or clean_text(entry.get("news_source"))
+            publisher = re.sub(r" on MSN$", "", publisher)
             if publisher and title.endswith(f" - {publisher}"):
                 title = title[: -(len(publisher) + 3)].rstrip()
             if summary and (summary.startswith(title) or summary == publisher):
@@ -248,6 +316,7 @@ def run(now: datetime, fixtures: Path | None) -> dict:
             stories.append(
                 {
                     "id": hashlib.sha1(key.encode()).hexdigest()[:12],
+                    "key": key,
                     "title": title,
                     "link": link,
                     "source": publisher or name,
@@ -259,6 +328,13 @@ def run(now: datetime, fixtures: Path | None) -> dict:
             )
         feed_status.append({"source": name, "ok": True, "error": None, "new": new_count})
         print(f"  ✓ {name}: {len(parsed.entries)} items, {new_count} new")
+
+    # ----- summaries for stories whose feed had none ------------------------
+    filled = add_missing_summaries(stories, seen, limit=int(settings.get("summary_fetch_limit", 80)))
+    print(f"  Summaries fetched from publisher pages: {filled}")
+    for s in stories:
+        s["summary"] = truncate(s["summary"], summary_chars)
+        s["tags"] = matched_words(highlight_words, f"{s['title']} {s['summary']}")
 
     # ----- which stories count as "today" ------------------------------------
     # "New today" = first seen after the picking time (10 a.m. ET by default)
@@ -290,7 +366,9 @@ def run(now: datetime, fixtures: Path | None) -> dict:
         tokens = title_tokens(s["title"])
         home = next((g for g in groups if similar(tokens, g["_tokens"])), None)
         if home:
-            home["also"].append({"source": s["source"], "link": s["link"], "title": s["title"]})
+            # The same publisher reached through another search isn't another outlet.
+            if s["source"] != home["source"] and all(a["source"] != s["source"] for a in home["also"]):
+                home["also"].append({"source": s["source"], "link": s["link"], "title": s["title"]})
             home["tags"] = sorted(set(home["tags"]) | set(s["tags"]))
             if s["batch"] == "today":
                 home["batch"] = "today"
@@ -302,6 +380,7 @@ def run(now: datetime, fixtures: Path | None) -> dict:
 
     for g in groups:
         g.pop("_tokens")
+        g.pop("key", None)
     groups.sort(
         key=lambda g: (
             g["batch"] == "today",

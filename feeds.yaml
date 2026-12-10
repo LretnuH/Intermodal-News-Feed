@@ -7,6 +7,9 @@ settings:
   max_age_days: 4
   # Summaries on the review page are cut to this many characters.
   summary_chars: 320
+  # Stories that arrive without a summary get the publisher's own short
+  # description from the article page; at most this many pages per run.
+  summary_fetch_limit: 80
   # How many days of stories the review page keeps under "Earlier this week".
   keep_days: 5
   # "New today" lists stories that arrived after this hour (Eastern, 24-hour
@@ -69,6 +72,25 @@ sources:
     url: https://www.railwayage.com/feed/
     require_any: [intermodal, container, drayage, chassis, port]
     active: false
+
+  # Bing News searches: each story comes with a short summary and the
+  # publisher's real link. When Bing and Google News find the same story, the
+  # page leads with Bing's version.
+  - name: Bing News – intermodal
+    url: https://www.bing.com/news/search?q=intermodal&format=rss
+
+  - name: Bing News – drayage
+    url: https://www.bing.com/news/search?q=drayage&format=rss
+
+  - name: Bing News – Class I railroads
+    url: https://www.bing.com/news/search?q=%22Class+I%22+railroad&format=rss
+    require_any: [intermodal, rail, railroad, railway, freight]
+
+  - name: Bing News – rail freight
+    url: https://www.bing.com/news/search?q=%22rail+freight%22&format=rss
+
+  - name: Bing News – container volumes
+    url: https://www.bing.com/news/search?q=%22container+volumes%22&format=rss
 
   # Google News searches: no login needed, and they cover many publications at
   # once, so they supply most of the daily volume. The page shows each story's

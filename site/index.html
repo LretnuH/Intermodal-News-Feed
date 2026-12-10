@@ -173,7 +173,7 @@
         el('a', { class: 'title', href: safeHref(s.link), target: '_blank', rel: 'noopener', text: s.title }),
         el('div', { class: 'meta' }, el('span', { class: 'src', text: s.source }), ' · ', when(s.published)),
         tags.length ? el('div', { class: 'tags' }, tags) : null,
-        el('p', { class: 'summary' + (s.summary ? '' : ' none'), text: s.summary || 'No summary in the feed. Open the story to check it.' }),
+        el('p', { class: 'summary' + (s.summary ? '' : ' none'), text: s.summary || (s.link.includes('news.google.com') ? 'Google News doesn\u2019t include summaries. Open the story to read it.' : 'No summary available. Open the story to read it.') }),
         also),
       el('div', { class: 'controls' }, leadBtn, note));
   }
