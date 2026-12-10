@@ -9,7 +9,7 @@ No Microsoft 365 or HubSpot connections are needed. Everything runs on GitHub's
 free tier.
 
 ```
-6:40 a.m.   GitHub Action reads the feeds  →  review page updates
+Every 3 hrs GitHub Action reads the feeds  →  review page updates
 by 9:30     Team ticks 5–8 stories, marks a lead, adds notes
             "Copy picks for Claude"  →  paste into Claude
             Claude returns the email HTML  →  paste into HubSpot, preview, send
@@ -40,12 +40,13 @@ by 9:30     Team ticks 5–8 stories, marks a lead, adds notes
 6. **Open the review page** at `https://<your-account>.github.io/Intermodal-News-Feed/`.
    Bookmark it and share the link with whoever picks stories.
 
-From then on it runs on its own every weekday at about 6:40 a.m. ET (7:40 during daylight saving time).
+From then on it runs on its own every 3 hours on weekdays. GitHub often starts scheduled jobs late, sometimes by hours, so the frequent runs make sure the page is fresh by morning. The page header shows when it last updated.
 
 ## Daily use
 
-1. Open the review page. **New today** lists stories that arrived since the
-   last weekday's run. Monday's list covers the weekend.
+1. Open the review page. **New since** lists stories that arrived after 10 a.m.
+   ET on the previous weekday, so Monday's list covers the weekend. Change the
+   hour with `pick_hour_et` in `feeds.yaml`.
 2. Tick 5–8 stories. Mark one **Lead**, and add a note if a story needs an
    angle (for example "member impact" or "keep it to one line").
 3. Click **Copy picks for Claude** and paste into a chat with Claude.
@@ -81,7 +82,7 @@ an alert like `site:railwayage.com intermodal`.
 
 | What you see | What to do |
 | --- | --- |
-| The page still shows yesterday | GitHub sometimes runs scheduled jobs late, or skips them when it's busy. Open **Actions → Collect stories → Run workflow**. |
+| The page looks stale | Check the "Updated" time in the header. GitHub sometimes starts scheduled jobs hours late. Open **Actions → Collect stories → Run workflow** for a fresh run (about a minute). |
 | "1 failed" in the header | Click it to see which feed failed and why. `HTTP 403` means the site blocks automated readers; cover it with a Google Alert instead. |
 | A good story never shows up | Its source's `require_any` list is probably too narrow. Add the word that story used. |
 | Lots of off-topic stories | Add a `require_any` list to the noisy source, or add words to `exclude_keywords`. |

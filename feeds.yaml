@@ -9,6 +9,9 @@ settings:
   summary_chars: 320
   # How many days of stories the review page keeps under "Earlier this week".
   keep_days: 5
+  # "New today" lists stories that arrived after this hour (Eastern, 24-hour
+  # clock) on the previous weekday, i.e. after the last day's picks were made.
+  pick_hour_et: 10
 
 # Stories matching any of these words are dropped from every source.
 exclude_keywords:

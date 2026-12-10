@@ -261,16 +261,18 @@ def run(now: datetime, fixtures: Path | None) -> dict:
         print(f"  ✓ {name}: {len(parsed.entries)} items, {new_count} new")
 
     # ----- which stories count as "today" ------------------------------------
-    # Today = first seen after the last run that happened on an earlier
-    # (Eastern) calendar day. Monday therefore picks up the whole weekend,
-    # and a second run later the same day adds to today rather than resetting it.
+    # "New today" = first seen after the picking time (10 a.m. ET by default)
+    # on the previous weekday. Monday therefore covers the weekend, a story
+    # that arrives after the team has picked shows up again the next day, and
+    # it doesn't matter how many runs happen or how late GitHub starts them.
     today_et = now.astimezone(EASTERN).date()
-    earlier_runs = [
-        parse_iso(r["at"]) for r in runs if parse_iso(r["at"]).astimezone(EASTERN).date() < today_et
-    ]
-    cutoff = max(earlier_runs) if earlier_runs else None
+    prev = today_et - timedelta(days=1)
+    while prev.weekday() >= 5:  # Saturday or Sunday
+        prev -= timedelta(days=1)
+    pick_hour = int(settings.get("pick_hour_et", 10))
+    cutoff = datetime(prev.year, prev.month, prev.day, pick_hour, tzinfo=EASTERN)
     for s in stories:
-        s["batch"] = "today" if cutoff is None or parse_iso(s["first_seen"]) > cutoff else "earlier"
+        s["batch"] = "today" if parse_iso(s["first_seen"]) > cutoff else "earlier"
 
     # ----- group the same story from different outlets -----------------------
     # The first story in a group becomes its headline: prefer a direct publisher
@@ -328,6 +330,7 @@ def run(now: datetime, fixtures: Path | None) -> dict:
         "generated_at": run_stamp,
         "date_label": now.astimezone(EASTERN).strftime("%A, %B %-d, %Y"),
         "date_key": today_et.isoformat(),
+        "new_since": cutoff.strftime("%A %-I a.m.") if pick_hour < 12 else cutoff.strftime("%A %-I p.m."),
         "feeds": feed_status,
         "stories": groups,
     }

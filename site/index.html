@@ -191,7 +191,7 @@
       : [el('div', { class: 'empty', text: q || src ? 'No new stories match your search.'
           : 'No new stories yet today. If the morning run hasn’t happened, open the repository’s Actions tab, choose “Collect stories” and click “Run workflow.”' })]));
     $('earlier').replaceChildren(...earlier.map(card));
-    $('today-h').textContent = `New today (${today.length})`;
+    $('today-h').textContent = data.new_since ? `New since ${data.new_since} (${today.length})` : `New today (${today.length})`;
     $('earlier-h').textContent = `Earlier this week (${earlier.length})`;
     $('earlier-wrap').style.display = earlier.length ? '' : 'none';
     $('count').textContent = `${shown.length} of ${data.stories.length} stories`;

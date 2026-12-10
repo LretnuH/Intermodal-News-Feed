@@ -2,10 +2,10 @@ name: Collect stories
 
 on:
   schedule:
-    # Weekdays at 11:37 UTC = 6:37 a.m. ET in winter, 7:37 a.m. ET in summer.
-    # GitHub runs scheduled jobs late when it's busy, and the top of the hour
-    # is busiest, hence the odd minute. Use "Run workflow" if a run is missing.
-    - cron: "37 11 * * 1-5"
+    # Every 3 hours on weekdays (UTC). GitHub often starts scheduled jobs late,
+    # sometimes by hours, so several runs a day keep the page fresh by morning.
+    # "New today" on the page doesn't depend on when the runs happen.
+    - cron: "23 */3 * * 1-5"
   workflow_dispatch: {}
 
 permissions:
@@ -25,6 +25,8 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: main   # the latest state, even if an earlier run just saved some
 
       - uses: actions/setup-python@v7
         with:
@@ -36,14 +38,18 @@ jobs:
       - name: Collect stories
         run: python collect.py
 
-      # Saving the state each run also counts as repository activity, which
-      # keeps GitHub from switching off the schedule after 60 quiet days.
+      # Saving the state also counts as repository activity, which keeps GitHub
+      # from switching off the schedule after 60 quiet days. If saving fails,
+      # the page still publishes.
       - name: Save what was seen
+        continue-on-error: true
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/
-          git diff --cached --quiet || git commit -m "Collect $(date -u +%Y-%m-%d)"
+          git diff --cached --quiet && exit 0
+          git commit -m "Collect $(date -u +%Y-%m-%d)"
+          git pull --rebase origin main
           git push
 
       - uses: actions/configure-pages@v6
