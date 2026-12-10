@@ -56,6 +56,11 @@
   .controls button { font: inherit; font-size: 13px; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--ink); cursor: pointer; }
   .controls button.on { background: var(--green); border-color: var(--green); color: #fff; font-weight: 600; }
   .controls input { flex: 1 1 260px; font: inherit; font-size: 13.5px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; }
+  .iana-box { background: #eef6fc; border: 1px solid #b9dcf1; border-left: 5px solid var(--navy); border-radius: 12px; padding: 4px 16px 8px; margin-top: 18px; }
+  .iana-box h2 { color: var(--navy); margin-bottom: 4px; }
+  .iana-box .note { margin: 0 0 10px; font-size: 13px; color: var(--muted); }
+  .iana-box .empty { background: transparent; border: 0; padding: 4px 0 8px; }
+  .tag.iana { background: var(--navy); color: #fff; font-weight: 600; }
   .empty { background: #fff; border: 1px dashed var(--line); border-radius: 10px; padding: 18px; color: var(--muted); }
   .bar { position: sticky; bottom: 0; background: rgba(255,255,255,.97); border-top: 1px solid var(--line); margin-top: 26px; }
   .bar .wrap { display: flex; gap: 10px; align-items: center; padding-top: 12px; padding-bottom: 12px; flex-wrap: wrap; }
@@ -88,6 +93,12 @@
     <span class="count" id="count"></span>
   </div>
 
+  <section class="iana-box" aria-labelledby="iana-h">
+    <h2 id="iana-h">IANA in the news</h2>
+    <p class="note">Stories that mention IANA or the UIIA, or name IANA staff. Checked in headlines, summaries and, where the site allows it, the full article.</p>
+    <div id="iana"></div>
+  </section>
+
   <section>
     <h2 id="today-h">New today</h2>
     <div id="today"></div>
@@ -99,14 +110,14 @@
   </details>
 
   <textarea class="fallback" id="fallback" readonly aria-label="Picks text to copy"></textarea>
-  <footer>Tick the stories to run, mark one as the lead, add a note if a story needs a particular angle, then copy the picks and paste them into Claude. Picks are saved in this browser until the next day's list.</footer>
+  <footer>Tick the stories to run, mark one as the lead, add a note if a story needs a particular angle, then click Copy Picks and paste them into Claude. Picks are saved in this browser until the next day's list.</footer>
 </main>
 
 <div class="bar">
   <div class="wrap">
     <div class="picked-count" id="picked-count">0 picked<small>Pick 5–8 stories</small></div>
     <button class="btn ghost" id="clear" type="button">Clear</button>
-    <button class="btn primary" id="copy" type="button" disabled>Copy picks for Claude</button>
+    <button class="btn primary" id="copy" type="button" disabled>Copy Picks</button>
   </div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -154,6 +165,7 @@
     });
 
     const tags = s.tags.map(t => el('span', { class: 'tag', text: t }));
+    (s.iana || []).slice().reverse().forEach(m => tags.unshift(el('span', { class: 'tag iana', text: m === 'IANA' ? 'Mentions IANA' : m })));
     if (s.also.length) tags.unshift(el('span', { class: 'tag multi', text: `${s.also.length + 1} outlets` }));
 
     const also = s.also.length
@@ -184,8 +196,14 @@
     const match = s => (!src || s.source === src || s.also.some(a => a.source === src)) &&
       (!q || (s.title + ' ' + s.summary + ' ' + s.tags.join(' ')).toLowerCase().includes(q));
     const shown = data.stories.filter(match);
-    const today = shown.filter(s => s.batch === 'today');
-    const earlier = shown.filter(s => s.batch !== 'today');
+    const isIana = s => (s.iana || []).length > 0;
+    const iana = shown.filter(isIana).sort((a, b) => (b.published || b.first_seen).localeCompare(a.published || a.first_seen));
+    const today = shown.filter(s => !isIana(s) && s.batch === 'today');
+    const earlier = shown.filter(s => !isIana(s) && s.batch !== 'today');
+
+    $('iana').replaceChildren(...(iana.length ? iana.map(card)
+      : [el('div', { class: 'empty', text: q || src ? 'No IANA stories match your search.' : 'No stories mention IANA or its staff right now.' })]));
+    $('iana-h').textContent = `IANA in the news (${iana.length})`;
 
     $('today').replaceChildren(...(today.length ? today.map(card)
       : [el('div', { class: 'empty', text: q || src ? 'No new stories match your search.'
@@ -212,6 +230,7 @@
       lines.push(`   Source: ${s.source.replace(/ – .*/, '')} · Published ${s.published ? fmtFull.format(new Date(s.published)) : 'date not given'}`);
       lines.push(`   Link: ${s.link}`);
       if (s.also.length) lines.push(`   Also covered by: ${s.also.map(a => `${a.source.replace(/ – .*/, '')} (${a.link})`).join('; ')}`);
+      if ((s.iana || []).length) lines.push(`   IANA mention: ${s.iana.join(', ')}`);
       lines.push(`   Feed summary: ${s.summary || '(none in the feed)'}`);
       const note = (state.picks[s.id].note || '').trim();
       if (note) lines.push(`   Note: ${note}`);

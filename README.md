@@ -11,7 +11,7 @@ free tier.
 ```
 Every 3 hrs GitHub Action reads the feeds  →  review page updates
 by 9:30     Team ticks 5–8 stories, marks a lead, adds notes
-            "Copy picks for Claude"  →  paste into Claude
+            "Copy Picks"  →  paste into Claude
             Claude returns the email HTML  →  paste into HubSpot, preview, send
 ```
 
@@ -47,9 +47,11 @@ From then on it runs on its own every 3 hours on weekdays. GitHub often starts s
 1. Open the review page. **New since** lists stories that arrived after 10 a.m.
    ET on the previous weekday, so Monday's list covers the weekend. Change the
    hour with `pick_hour_et` in `feeds.yaml`.
+   **IANA in the news**, at the top, collects stories that mention IANA or the
+   UIIA, or name IANA staff. Edit the names under `iana_people` in `feeds.yaml`.
 2. Tick 5–8 stories. Mark one **Lead**, and add a note if a story needs an
    angle (for example "member impact" or "keep it to one line").
-3. Click **Copy picks for Claude** and paste into a chat with Claude.
+3. Click **Copy Picks** and paste into a chat with Claude.
 4. Claude returns the email HTML. In HubSpot, open the Daily Brief email, click
    the rich text module, choose **Advanced → Source code**, paste, and save.
 5. Preview, then send or schedule.

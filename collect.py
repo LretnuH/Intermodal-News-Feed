@@ -160,8 +160,9 @@ META_PATTERNS = [
 ]
 
 
-def page_description(url: str) -> str:
-    """The short description a publisher writes for its own article (its meta tags)."""
+def fetch_page(url: str) -> tuple[str, str]:
+    """Return (the publisher's own short description from its meta tags,
+    the article page's visible text). Empty strings if the page can't be read."""
     try:
         resp = requests.get(
             url,
@@ -169,45 +170,74 @@ def page_description(url: str) -> str:
             timeout=12,
         )
         if resp.status_code >= 400 or "html" not in resp.headers.get("content-type", ""):
-            return ""
-        head = resp.text[:200_000]
+            return "", ""
+        page = resp.text[:400_000]
     except requests.RequestException:
-        return ""
+        return "", ""
     best = ""
-    for tag in META_PATTERNS[0].findall(head):
+    for tag in META_PATTERNS[0].findall(page):
         m = re.search(r'content\s*=\s*(["\'])(.*?)\1', tag, re.I | re.S)
         text = clean_text(m.group(2)) if m else ""
         if len(text) > len(best):
             best = text
-    return best
+    return best, clean_text(page)
 
 
-def add_missing_summaries(stories: list[dict], seen: dict, limit: int) -> int:
-    """Fill in summaries for direct links that arrived without one. Results are
-    cached in seen.json, so each article is fetched at most once."""
-    todo = []
-    for s in stories:
-        record = seen.get(s["key"], {})
-        if s["summary"]:
-            continue
-        if "desc" in record:
-            s["summary"] = record["desc"]
-        elif "news.google.com" not in s["link"]:
-            todo.append(s)
-    todo = todo[:limit]
-    if not todo:
-        return 0
-    from concurrent.futures import ThreadPoolExecutor
+class IanaMatcher:
+    """Finds mentions of IANA, its programs, and its people."""
 
-    with ThreadPoolExecutor(max_workers=6) as pool:
-        results = list(pool.map(lambda s: page_description(s["link"]), todo))
+    def __init__(self, config: dict):
+        self.terms = [t for t in config.get("iana_terms", []) if t]
+        self.programs = [t for t in config.get("iana_programs", []) if t]
+        self.people = [t for t in config.get("iana_people", []) if t]
+        self.ignore = [t.lower() for t in config.get("iana_ignore_if", []) if t]
+
+    @staticmethod
+    def _found(term: str, text: str) -> bool:
+        if term.isupper() and len(term) <= 6:  # acronyms: exact case, whole word
+            return re.search(rf"\b{re.escape(term)}\b", text) is not None
+        return re.search(rf"\b{re.escape(term)}\b", text, re.I) is not None
+
+    def hits(self, text: str) -> list[str]:
+        if not text:
+            return []
+        if any(w in text.lower() for w in self.ignore):  # e.g. the internet IANA
+            return []
+        found = []
+        if any(self._found(t, text) for t in self.terms):
+            found.append("IANA")
+        found += [p for p in self.programs if self._found(p, text)]
+        found += [p for p in self.people if self._found(p, text)]
+        return found
+
+
+def enrich(stories: list[dict], seen: dict, matcher: IanaMatcher, limit: int) -> tuple[int, int]:
+    """Read each direct-link article page once: fill in a missing summary from
+    the publisher's description, and look for IANA mentions and quotes in the
+    full text. Results are cached in seen.json. Google News links can't be read."""
+    todo = [
+        s for s in stories
+        if "scanned" not in seen[s["key"]] and "news.google.com" not in s["link"]
+    ][:limit]
+    if todo:
+        from concurrent.futures import ThreadPoolExecutor
+
+        with ThreadPoolExecutor(max_workers=6) as pool:
+            pages = list(pool.map(lambda s: fetch_page(s["link"]), todo))
+        for s, (desc, text) in zip(todo, pages):
+            record = seen[s["key"]]
+            record["scanned"] = 1
+            record["desc"] = desc
+            record["iana"] = matcher.hits(text)
     filled = 0
-    for s, desc in zip(todo, results):
-        seen[s["key"]]["desc"] = desc
-        if desc:
-            s["summary"] = desc
+    for s in stories:
+        record = seen[s["key"]]
+        if not s["summary"] and record.get("desc"):
+            s["summary"] = record["desc"]
             filled += 1
-    return filled
+        found = matcher.hits(f"{s['title']} {s['summary']}") + record.get("iana", [])
+        s["iana"] = list(dict.fromkeys(found))
+    return len(todo), filled
 
 
 # ---------- fetching ---------------------------------------------------------
@@ -330,8 +360,10 @@ def run(now: datetime, fixtures: Path | None) -> dict:
         print(f"  ✓ {name}: {len(parsed.entries)} items, {new_count} new")
 
     # ----- summaries for stories whose feed had none ------------------------
-    filled = add_missing_summaries(stories, seen, limit=int(settings.get("summary_fetch_limit", 80)))
-    print(f"  Summaries fetched from publisher pages: {filled}")
+    matcher = IanaMatcher(config)
+    read, filled = enrich(stories, seen, matcher, limit=int(settings.get("page_fetch_limit", 80)))
+    print(f"  Article pages read: {read}; summaries filled in: {filled}; "
+          f"IANA mentions: {sum(bool(s['iana']) for s in stories)}")
     for s in stories:
         s["summary"] = truncate(s["summary"], summary_chars)
         s["tags"] = matched_words(highlight_words, f"{s['title']} {s['summary']}")
@@ -370,6 +402,7 @@ def run(now: datetime, fixtures: Path | None) -> dict:
             if s["source"] != home["source"] and all(a["source"] != s["source"] for a in home["also"]):
                 home["also"].append({"source": s["source"], "link": s["link"], "title": s["title"]})
             home["tags"] = sorted(set(home["tags"]) | set(s["tags"]))
+            home["iana"] = list(dict.fromkeys(home["iana"] + s["iana"]))
             if s["batch"] == "today":
                 home["batch"] = "today"
             if not home["summary"] and s["summary"]:

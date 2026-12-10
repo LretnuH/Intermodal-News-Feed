@@ -36,6 +36,7 @@ If there are no picks, or the date is missing, ask for them. Never invent storie
    - **Your own words.** Never copy a sentence from the feed or the article. Quote a short phrase (under 10 words, in quotation marks, attributed) only when the exact wording matters.
    - **Only what the sources say.** No opinions, praise, predictions, or "why it matters" lines the source doesn't support. Attribute claims ("the railroad said", "according to FreightWaves"). Give figures exactly as reported, with their units and time period.
    - **IANA voice:** smart, concise, mode-neutral. Never favor one mode (rail, truck, ocean, port) over another. Say "intermodal freight community", not "logistics industry".
+   - **IANA mentions:** when a pick has an `IANA mention:` line, describe IANA's role exactly as the source does. Never add a quote or claim for IANA or its staff that the source doesn't contain.
    - **Follow the picker's note** (for example "member impact" or "keep it to one line"), within these rules.
 4. **Name the sources.** Use the publication name without the section ("FreightWaves – Intermodal" becomes "FreightWaves"). Add " (subscription)" after JOC (Journal of Commerce), The Wall Street Journal, Bloomberg, Financial Times and Lloyd's List, and after any other source the user says is paywalled. If a link is a google.com/url redirect, use the real address in its `url=` parameter.
 5. **Order:** the lead first, then the other picks in the order given.
