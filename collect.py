@@ -17,6 +17,7 @@ import json
 import re
 import sys
 from datetime import datetime, timedelta, timezone
+from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import parse_qs, urlencode, urlparse, urlunparse
 from zoneinfo import ZoneInfo
@@ -187,20 +188,74 @@ def fetch_page(url: str) -> tuple[str, str]:
     return best, article_text(page)
 
 
+class _BodyFinder(HTMLParser):
+    """Collects the text of each element that looks like a story's body:
+    <article>, <main>, or a div/section whose id or class reads like
+    "storybody", "article-content", "post-body", "entry-content" or "article".
+    Navigation, sidebars, headers, footers, forms and scripts are left out."""
+
+    BODY = re.compile(
+        r"^(article|story|post|entry)[-_]?(body|content|text)$|^(storybody|articlebody|article|story)$",
+        re.I,
+    )
+    SKIP = {"script", "style", "noscript", "nav", "aside", "footer", "header", "form", "svg", "figure"}
+    VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.stack: list[tuple[str, int | None, bool]] = []
+        self.blocks: list[list[str]] = []
+        self.open: list[int] = []
+        self.skipping = 0
+
+    def handle_starttag(self, tag, attrs):
+        if tag in self.VOID:
+            return
+        attrs = dict(attrs)
+        tokens = [attrs.get("id") or ""] + (attrs.get("class") or "").split()
+        is_body = tag in ("article", "main") or (
+            tag in ("div", "section") and any(self.BODY.match(t) for t in tokens if t)
+        )
+        index = None
+        if is_body:
+            index = len(self.blocks)
+            self.blocks.append([])
+            self.open.append(index)
+        skip = tag in self.SKIP
+        self.skipping += skip
+        self.stack.append((tag, index, skip))
+
+    def handle_endtag(self, tag):
+        for i in range(len(self.stack) - 1, -1, -1):
+            if self.stack[i][0] == tag:
+                for _, index, skip in self.stack[i:]:
+                    if index is not None and index in self.open:
+                        self.open.remove(index)
+                    self.skipping -= skip
+                del self.stack[i:]
+                return
+
+    def handle_data(self, data):
+        if self.open and not self.skipping:
+            for index in self.open:
+                self.blocks[index].append(data)
+
+
 def article_text(page: str) -> str:
-    """The story itself, not the site around it: the <article> (or <main>) part
-    of the page, without navigation, sidebars, headers and footers, so a
-    "related stories" link elsewhere on the page doesn't count as a mention."""
-    page = re.sub(r"<(script|style|noscript)[^>]*>.*?</\1>", " ", page, flags=re.S | re.I)
-    page = re.sub(r"<(nav|aside|footer|header|form)\b[^>]*>.*?</\1>", " ", page, flags=re.S | re.I)
-    for tag in ("article", "main"):
-        blocks = re.findall(rf"<{tag}\b[^>]*>(.*?)</{tag}>", page, flags=re.S | re.I)
-        if blocks:
-            return clean_text(max(blocks, key=len))
-    return ""  # no clear article on the page: don't guess from the whole page
+    """The story itself, not the site around it, so a "related stories" link
+    elsewhere on the page doesn't count as a mention. Empty when the page has
+    no recognizable story body (then only the headline and summary are checked)."""
+    finder = _BodyFinder()
+    try:
+        finder.feed(page)
+        finder.close()
+    except Exception:
+        return ""
+    texts = [" ".join(b) for b in finder.blocks]
+    return clean_text(max(texts, key=len)) if texts else ""
 
 
-SCAN_VERSION = 2  # raise to re-read cached article pages after changing how they're read
+SCAN_VERSION = 3  # raise to re-read cached article pages after changing how they're read
 
 
 class IanaMatcher:
