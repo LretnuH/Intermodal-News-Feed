@@ -135,11 +135,30 @@ sources:
     url: https://news.google.com/rss/search?q=%22Class+I%22+railroad+when:2d&hl=en-US&gl=US&ceid=US:en
     require_any: [intermodal, rail, railroad, railway, freight]
 
-  # Google Alerts: create an alert at google.com/alerts, set "Deliver to" to
-  # "RSS feed", then copy the feed address here. One entry per alert.
-  # - name: Google Alert – intermodal
-  #   url: https://www.google.com/alerts/feeds/XXXXXXXX/YYYYYYYY
-  # - name: Google Alert – drayage
-  #   url: https://www.google.com/alerts/feeds/XXXXXXXX/ZZZZZZZZ
+  # Google Alerts (set up Dec 10, 2026 on Hunter's Google account, as-it-happens,
+  # News only, all results, delivered by RSS). Each story comes with a snippet
+  # and a direct link. Alerts don't name the publisher, so the page shows the
+  # site's address instead (name_from_link). To add one: create it at
+  # google.com/alerts with "Deliver to: RSS feed" and copy its RSS link here.
+  - name: Google Alert – intermodal
+    url: https://www.google.com/alerts/feeds/08122622951104475513/7949383021732950211
+    name_from_link: true
+
+  - name: Google Alert – IANA
+    url: https://www.google.com/alerts/feeds/08122622951104475513/4824269571154282404
+    name_from_link: true
+
+  - name: Google Alert – drayage
+    url: https://www.google.com/alerts/feeds/08122622951104475513/2856392113843239122
+    name_from_link: true
+
+  - name: Google Alert – chassis
+    url: https://www.google.com/alerts/feeds/08122622951104475513/2856392113843237362
+    name_from_link: true
+
+  - name: Google Alert – Class I railroads
+    url: https://www.google.com/alerts/feeds/08122622951104475513/5009038680119947473
+    name_from_link: true
+    require_any: [intermodal, rail, railroad, railway, freight]
 
   # To pause a source without deleting it, add:  active: false

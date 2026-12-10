@@ -73,7 +73,7 @@ Copy one of the `news.google.com/rss/search?q=...` entries in `feeds.yaml` and
 change the words after `q=`. The page shows each story's real publisher. Google
 News links open the publisher's page through a Google redirect.
 
-**Google Alerts** are another way to add volume, with direct links. At google.com/alerts, create an
+**Google Alerts** add volume with snippets and direct links. Five are set up (intermodal, IANA, drayage, chassis, Class I railroads); they only pick up stories published after they were created, so they fill in over the first few days. At google.com/alerts, create an
 alert (for example `intermodal` or `drayage`). Under **Show options**, set
 **Deliver to** to **RSS feed**. Then click the RSS icon next to the alert and
 copy its address into `feeds.yaml`. Alerts need a Google login, so use a shared

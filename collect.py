@@ -312,7 +312,10 @@ def run(now: datetime, fixtures: Path | None) -> dict:
             link = unwrap_link(entry.get("link") or "")
             if not title or not link:
                 continue
-            summary = clean_text(entry.get("summary") or entry.get("description"))
+            content = entry.get("content") or [{}]
+            summary = clean_text(
+                entry.get("summary") or entry.get("description") or content[0].get("value")
+            )
 
             # Aggregators such as Google News name the real publisher in <source>,
             # add " - Publisher" to the headline, and repeat the headline as the summary.
@@ -320,6 +323,8 @@ def run(now: datetime, fixtures: Path | None) -> dict:
             publisher = clean_text(src.get("title")) if isinstance(src, dict) else ""
             publisher = publisher or clean_text(entry.get("news_source"))
             publisher = re.sub(r" on MSN$", "", publisher)
+            if not publisher and source.get("name_from_link"):
+                publisher = urlparse(link).netloc.lower().removeprefix("www.")
             if publisher and title.endswith(f" - {publisher}"):
                 title = title[: -(len(publisher) + 3)].rstrip()
             if summary and (summary.startswith(title) or summary == publisher):
