@@ -125,7 +125,11 @@ def similar(a: set[str], b: set[str]) -> bool:
     if not a or not b:
         return False
     overlap = len(a & b)
-    return overlap >= 3 and overlap / len(a | b) >= 0.45
+    if overlap < 3:
+        return False
+    # Same headline with extra words around it ("Rail News - ... For Professionals")
+    contained = min(len(a), len(b)) >= 4 and overlap / min(len(a), len(b)) >= 0.8
+    return contained or overlap / len(a | b) >= 0.45
 
 
 def entry_date(entry) -> datetime | None:
