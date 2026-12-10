@@ -184,7 +184,23 @@ def fetch_page(url: str) -> tuple[str, str]:
         text = clean_text(m.group(2)) if m else ""
         if len(text) > len(best):
             best = text
-    return best, clean_text(page)
+    return best, article_text(page)
+
+
+def article_text(page: str) -> str:
+    """The story itself, not the site around it: the <article> (or <main>) part
+    of the page, without navigation, sidebars, headers and footers, so a
+    "related stories" link elsewhere on the page doesn't count as a mention."""
+    page = re.sub(r"<(script|style|noscript)[^>]*>.*?</\1>", " ", page, flags=re.S | re.I)
+    page = re.sub(r"<(nav|aside|footer|header|form)\b[^>]*>.*?</\1>", " ", page, flags=re.S | re.I)
+    for tag in ("article", "main"):
+        blocks = re.findall(rf"<{tag}\b[^>]*>(.*?)</{tag}>", page, flags=re.S | re.I)
+        if blocks:
+            return clean_text(max(blocks, key=len))
+    return ""  # no clear article on the page: don't guess from the whole page
+
+
+SCAN_VERSION = 2  # raise to re-read cached article pages after changing how they're read
 
 
 class IanaMatcher:
@@ -221,7 +237,7 @@ def enrich(stories: list[dict], seen: dict, matcher: IanaMatcher, limit: int) ->
     full text. Results are cached in seen.json. Google News links can't be read."""
     todo = [
         s for s in stories
-        if "scanned" not in seen[s["key"]] and "news.google.com" not in s["link"]
+        if seen[s["key"]].get("scanned", 0) < SCAN_VERSION and "news.google.com" not in s["link"]
     ][:limit]
     if todo:
         from concurrent.futures import ThreadPoolExecutor
@@ -230,7 +246,7 @@ def enrich(stories: list[dict], seen: dict, matcher: IanaMatcher, limit: int) ->
             pages = list(pool.map(lambda s: fetch_page(s["link"]), todo))
         for s, (desc, text) in zip(todo, pages):
             record = seen[s["key"]]
-            record["scanned"] = 1
+            record["scanned"] = SCAN_VERSION
             record["desc"] = desc
             record["iana"] = matcher.hits(text)
     filled = 0
@@ -284,6 +300,7 @@ def run(now: datetime, fixtures: Path | None) -> dict:
     summary_chars = settings.get("summary_chars", 320)
     exclude = keyword_pattern(config.get("exclude_keywords", []))
     highlight_words = config.get("highlight_keywords", [])
+    exclude_domains = {d.lower().removeprefix("www.") for d in config.get("exclude_domains", [])}
 
     data_dir = ROOT / "data"
     data_dir.mkdir(exist_ok=True)
@@ -333,6 +350,8 @@ def run(now: datetime, fixtures: Path | None) -> dict:
             published = entry_date(entry)
 
             if published and now - published > max_age:
+                continue
+            if urlparse(link).netloc.lower().removeprefix("www.") in exclude_domains:
                 continue
             if exclude and exclude.search(text):
                 continue

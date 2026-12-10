@@ -36,6 +36,14 @@ iana_ignore_if:      # these mean a different IANA (the internet one)
   - Internet Assigned Numbers Authority
   - ICANN
 
+# Stories from these sites are dropped (video and social pages, mostly).
+exclude_domains:
+  - youtube.com
+  - m.youtube.com
+  - facebook.com
+  - instagram.com
+  - tiktok.com
+
 # Stories matching any of these words are dropped from every source.
 exclude_keywords:
   - sponsored
