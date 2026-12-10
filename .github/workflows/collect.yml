@@ -58,5 +58,16 @@ jobs:
         with:
           path: site
 
+      # GitHub's Pages service sometimes fails to find the upload ("Fetching
+      # artifact metadata failed"). Wait and try once more before giving up.
       - id: deploy
+        uses: actions/deploy-pages@v5
+        continue-on-error: true
+
+      - name: Wait before retrying the deploy
+        if: steps.deploy.outcome == 'failure'
+        run: sleep 45
+
+      - id: deploy_retry
+        if: steps.deploy.outcome == 'failure'
         uses: actions/deploy-pages@v5
