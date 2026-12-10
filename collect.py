@@ -384,6 +384,7 @@ def run(now: datetime, fixtures: Path | None) -> dict:
     groups.sort(
         key=lambda g: (
             g["batch"] == "today",
+            bool(g["summary"]),  # stories with a summary first
             len(g["also"]),
             len(g["tags"]),
             g["published"] or g["first_seen"],

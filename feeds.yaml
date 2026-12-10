@@ -92,6 +92,10 @@ sources:
   - name: Bing News – container volumes
     url: https://www.bing.com/news/search?q=%22container+volumes%22&format=rss
 
+  - name: Bing News – Class I railroads by name
+    url: https://www.bing.com/news/search?q=%22Union+Pacific%22+OR+%22Norfolk+Southern%22+OR+BNSF+OR+CSX+OR+CPKC&format=rss
+    require_any: [intermodal, freight, rail, railroad, merger, carload, volume, shipper]
+
   # Google News searches: no login needed, and they cover many publications at
   # once, so they supply most of the daily volume. The page shows each story's
   # real publisher. "when:2d" limits results to the last two days.
