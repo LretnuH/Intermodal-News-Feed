@@ -2,30 +2,105 @@
  "http://progressiverailroading.com/intermodal/news/IANA-index-ticks-up-in-December--78220": {
   "desc": "Railroad industry news about: Intermodal, IANA, Intermodal Association of North America, freight, data. From the editors of Progressive Railroading Magazine",
   "first_seen": "2026-12-08T22:37:09Z",
+  "iana": [
+   "IANA",
+   "Andrew Sibold"
+  ],
+  "scanned": 1,
   "title": "IANA index ticks up in December"
  },
+ "https://247wallst.com/investing/2026/12/08/norfolk-southern-has-paid-dividends-since-1982-heres-what-1000-invested-10-years-ago-is-worth-today": {
+  "desc": "A toxic derailment, a stock slump, and a blockbuster merger bid all landed on Norfolk Southern in the past decade. Somehow the railroad still outran the S&P 500, but one number should give income investors pause.",
+  "first_seen": "2026-12-10T19:21:29Z",
+  "iana": [],
+  "scanned": 1,
+  "title": "Norfolk Southern Has Paid Dividends Since 1982. Here\u2019s What $1,000 Invested 10 Years Ago Is Worth Today"
+ },
+ "https://ajc.com/business/2026/12/railroads-ordered-to-check-list-of-merger-supporters": {
+  "desc": "",
+  "first_seen": "2026-12-10T19:21:29Z",
+  "iana": [],
+  "scanned": 1,
+  "title": "Norfolk Southern, Union Pacific ordered to double-check their supporter list"
+ },
  "https://ajot.com/news/weekly-rail-traffic-for-the-week-ending-december-5-2026": {
+  "desc": "For this week, total U.S. weekly rail traffic was 548,864 carloads and intermodal units, up 7.7 percent compared with the same week last year.",
   "first_seen": "2026-12-10T19:15:35Z",
+  "iana": [],
+  "scanned": 1,
   "title": "Weekly rail traffic for the week ending December 5, 2026"
  },
+ "https://bizjournals.com/atlanta/news/2026/12/08/norfolk-southern-union-pacific-letters-application.html": {
+  "desc": "",
+  "first_seen": "2026-12-10T19:21:29Z",
+  "iana": [],
+  "scanned": 1,
+  "title": "Norfolk Southern-Union Pacific merger hits another hitch as regulators question purported letters of support"
+ },
+ "https://chicagotribune.com/2026/12/07/stb-kicks-off-review-of-hot-button-railway-merger-chicago-hearing-set?mrfcid=202612076b16c92b76f6cf420b187c4a": {
+  "desc": "The U.S. Surface Transportation Board will hold public hearings across the nation, including one in Chicago, to listen to comments on the controversial mega-merger of freight railroad giants Union Pacific and Norfolk Southern.",
+  "first_seen": "2026-12-10T19:21:29Z",
+  "iana": [],
+  "scanned": 1,
+  "title": "Chicago hearing set on controversial Union Pacific-Norfolk Southern megamerger"
+ },
  "https://container-mag.com/update/port-of-itaja-handles-407400-teu-in-ten-months-beating-2025-total": {
+  "desc": "",
   "first_seen": "2026-12-10T19:16:36Z",
+  "iana": [],
+  "scanned": 1,
   "title": "Port of Itaja\u00ed handles 407,400 teu in ten months, beating 2025 total"
  },
+ "https://finance.yahoo.com/economy/policy/articles/doj-delays-high-stakes-union-120000705.html": {
+  "desc": "The Justice Department will hold its full opinion on Union Pacific's proposed takeover of Norfolk Southern until Jan. 15, 2027. The post DOJ delays comment on high-stakes Union Pacific-Norfolk Southern railroad merger until January 15 appeared first on FreightWaves.",
+  "first_seen": "2026-12-10T19:21:29Z",
+  "iana": [],
+  "scanned": 1,
+  "title": "DOJ delays comment on high-stakes Union Pacific-Norfolk Southern railroad merger until January 15"
+ },
  "https://logisticsmgmt.com/article/ianas_intermodal_volume_index_forecasts_slight_december_volume_with_2026_growth_remaining_strong": {
+  "desc": "IANA noted that explained that while intermodal volumes continue to grow, it is at not at the \u201cexponential\u201d pace it had been at earlier this year.",
   "first_seen": "2026-12-10T19:16:36Z",
+  "iana": [
+   "IANA",
+   "Andrew Sibold"
+  ],
+  "scanned": 1,
   "title": "IANA\u2019s Intermodal Volume Index forecasts slight December volume, with 2026 growth remaining strong"
  },
  "https://marinelog.com/news/port-of-savannah-posts-record-november-container-volumes": {
+  "desc": "Marine news covering shipyards, naval architects, vessel design and construction, shipping trends, cruising, and ferries in the U.S. and international maritime industry.",
   "first_seen": "2026-12-10T19:15:35Z",
+  "iana": [],
+  "scanned": 1,
   "title": "Port of Savannah posts record November container volumes"
  },
  "https://msn.com/en-us/news/other/intermodal-sets-another-us-record-in-november/ar-AA2j3swR": {
+  "desc": "",
   "first_seen": "2026-12-10T19:15:35Z",
+  "iana": [],
+  "scanned": 1,
   "title": "Intermodal sets another US record in November"
  },
+ "https://msn.com/en-us/news/other/norfolk-southern-union-pacific-merger-hits-new-speed-bump/vi-AA2jeflY": {
+  "desc": "",
+  "first_seen": "2026-12-10T19:21:29Z",
+  "iana": [],
+  "scanned": 1,
+  "title": "Norfolk Southern-Union Pacific merger hits new speed bump"
+ },
+ "https://msn.com/en-us/news/other/norfolk-southern-union-pacific-proposed-merger-hits-new-speed-bump/vi-AA2jdLzN": {
+  "desc": "",
+  "first_seen": "2026-12-10T19:21:29Z",
+  "iana": [],
+  "scanned": 1,
+  "title": "Norfolk Southern, Union Pacific proposed merger hits new speed bump"
+ },
  "https://msn.com/en-us/news/other/weekly-us-rail-traffic-continues-to-beat-2025-levels/ar-AA2jdRCn": {
+  "desc": "",
   "first_seen": "2026-12-10T19:15:35Z",
+  "iana": [],
+  "scanned": 1,
   "title": "Weekly U.S. rail traffic continues to beat 2025 levels"
  },
  "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNODZoQXhjYWM2Y21QTmFPOFNBbjFoZm9VZ3NIZ2tVRU5LTS0xYm5saEpTeVJUUHFTNnplUGVPMVRoLUdFOTJTVmdYUHk4QUs5M2owY3lzSFRwNEpZd1E4NVotT19IVTU2ZGZzdGFFcVBBVWRXN1NXNnNfQ0JOdENSMmpoZTV2Mm5RZnFlc0NmR01ua3dsTWZlZnJXdmx5QWVvbXNqRC1ldmxHR0ZYUnJIUVV4bFduMzdNREpEbnJBVkExMUpqYlcxNm5nc1pGMVBk?oc=5": {
@@ -428,6 +503,10 @@
   "first_seen": "2026-12-08T22:37:09Z",
   "title": "National diesel average trends down for sixth straight week, reports EIA"
  },
+ "https://news.google.com/rss/articles/CBMirgFBVV95cUxPTjRORWdMYlVOeWx6cHF3bTEzWVphNXVwT0czUXA5bWlkQUNkdUZOMmVnR1Qyam1wdnplRHNFa25XaFljR0tOY0ZucW1fMFNjbURjc3FOVVpOTVlvdHgySk4tRDJfSWhhLW5WYzVVSWlUTWRmNm5samo2NmpPVVpsd0o2SGI3dXhkZWdlWS1NZDNqVzhRZFFqcFNMS2Ffc1FUVWJJRTRXUG1UTWJLQWc?oc=5": {
+  "first_seen": "2026-12-10T19:21:29Z",
+  "title": "Transportation and manufacturing groups cheer permitting reform law"
+ },
  "https://news.google.com/rss/articles/CBMirgFBVV95cUxPUWdWa2tRaTlySERtSFlLbVp4d1pSVlhDUzYxZ0hzRDdtSHdZR2tMWjhxUEVpVFViXzY1QWtTc2Y4d01SSHo1aDFzOGlIQ05TODk0QTJXT1JkOHB3emJPNk8xTWpRaDI3aWRXelExd3QxUFhtWC1JSkE1M3hsNXJIamlEYmo2LXFIeDFySUtaTE9mVTJWZGRpdFhQdXVYTmdYM2JEbGNVMl9qNkpQOGc?oc=5": {
   "first_seen": "2026-12-08T22:37:09Z",
   "title": "Rules in line with European standards will apply to combined freight transport"
@@ -592,6 +671,10 @@
   "first_seen": "2026-12-10T01:43:21Z",
   "title": "Schneider remembers fallen heroes as part of 2026 Wreaths Across America"
  },
+ "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQRFFLdlpjdWxTYlhxNEtvS183V3RVQTNCTi1mNm1zbzJ4ZER6RGRmMlBqZlNheVRsQzRpOE9YNDlqT19sU1ZMWHR5N3k4S3Z2YUhwNGtGRWw5Qko4aUlNbHRDLWJVaGJRaDhaTmlGNVQ5TEZZcnN4N2NINF9NODVKOVF4b2xBTTYzQkpjQkpnNjBPb19nYzFDbVhjOFIzVkR6MzVWQmtsVzZvUGN2TDhRaDBoS200d3ZIb3dVb1Z4NTJfMzRfZFg4NA?oc=5": {
+  "first_seen": "2026-12-10T19:21:29Z",
+  "title": "Trade, tariffs and policy shifts set the stage for another active year for logistics in 2027"
+ },
  "https://news.google.com/rss/articles/CBMiygFBVV95cUxQbDJRdzRhMW55dVdmWFZVa3dsNXMxN0JKQzZ6QVo4OGV3MXZ2YXlaMDBPQ29NVDVHOUlkWWVyR2RSYWZWN0lwcVJ1a2k5cFc3VGx1bXR2YVA3bnM5WDNubXRmMFE5Y3NuaTBFNy10LU5raHpab3JWQnBRY1hTcTVuUlAwMHlHT2ROSk9XQ0tyNlljeW1sM29meWlHX3paSmNKX3hDU0RCNHowZ29ldGYxSlAwcXpsSk9kM2NZbFhnZDFyd0Q2TldGYzV3?oc=5": {
   "first_seen": "2026-12-08T22:37:09Z",
   "title": "EPA Exempts Trucking TRUs From Refrigerant Leak Rules, Saving $90M"
@@ -633,11 +716,17 @@
   "title": "U.K. Regulator Pushes Parcel Firms to Address Delivery Issues"
  },
  "https://portcalls.com/global-container-volumes-hit-record-17-89m-teus-in-oct": {
+  "desc": "Global container volumes reached a record 17.89 million TEUs in October 2026 according to Container Trades Statistics Ltd.",
   "first_seen": "2026-12-10T19:15:35Z",
+  "iana": [],
+  "scanned": 1,
   "title": "Global container volumes hit record 17.89M TEUs in Oct"
  },
  "https://railfreight.com/policy/2026/12/07/scottish-budget-leaves-rail-freight-out-in-the-cold": {
+  "desc": "",
   "first_seen": "2026-12-10T19:15:35Z",
+  "iana": [],
+  "scanned": 1,
   "title": "Scottish Budget leaves rail freight out in the cold"
  },
  "https://railwayage.com/intermodal/iana-december-intermodal-volumes-expected-to-decline-slightly-remain-above-year-ago-levels": {
@@ -649,7 +738,10 @@
   "title": "Two Insurance Mutuals to Merge, Widening Maritime Coverage"
  },
  "https://supplychaindive.com/news/earlier-lunar-new-year-could-squeeze-supply-chains-in-q1/876095": {
+  "desc": "",
   "first_seen": "2026-12-07T15:51:46Z",
+  "iana": [],
+  "scanned": 1,
   "title": "Earlier Lunar New Year could squeeze supply chains in Q1"
  },
  "https://supplychaindive.com/news/shippers-aim-to-scale-transport-provider-networks-in-2027/876180": {
@@ -657,15 +749,31 @@
   "title": "Shippers aim to scale transport provider networks in 2027"
  },
  "https://supplychaindive.com/news/victorias-secret-freight-costs-rise-as-some-logistics-go-in-house/876729": {
+  "desc": "",
   "first_seen": "2026-12-10T19:06:48Z",
+  "iana": [],
+  "scanned": 1,
   "title": "Victoria\u2019s Secret freight costs rise as some logistics go in-house"
  },
  "https://trucknews.com/equipment/ata-says-epa-has-finalized-refrigerant-leak-repair-exemption-for-road-intermodal-units/1003225825": {
+  "desc": "",
   "first_seen": "2026-12-10T19:15:35Z",
+  "iana": [],
+  "scanned": 1,
   "title": "ATA says EPA has finalized refrigerant leak repair exemption for road, intermodal units"
  },
+ "https://wsbtv.com/news/local/atlanta/railroad-companies-planned-85-billion-merger-may-have-received-fake-support-letters-feds-say/ICH5CXDU35AHXD6RNKB47HH7DQ": {
+  "desc": "Rail companies face new scrutiny as the STB investigates reports of unauthorized support statements for the proposed merger.",
+  "first_seen": "2026-12-10T19:21:29Z",
+  "iana": [],
+  "scanned": 1,
+  "title": "Railroad companies in planned $85 billion merger may have received fake support letters, feds say"
+ },
  "https://yourvalley.net/stories/should-bnsf-warehousing-stay-on-wittman-area-site,748104": {
+  "desc": "OPINION \u2014 There has been renewed concern in news coverage about the BNSF Railroad Intermodal Project being constructed northwest of Sun City West and Surprise near Wittmann.",
   "first_seen": "2026-12-10T19:16:36Z",
+  "iana": [],
+  "scanned": 1,
   "title": "Should BNSF warehousing stay on Wittman-area site?"
  }
 }
