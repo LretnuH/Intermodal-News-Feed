@@ -114,6 +114,20 @@
   "scanned": 3,
   "title": "DCLI receives Union Pacific's 2026 Sustainability Partner Award"
  },
+ "https://ajot.com/news/hapag-lloyd-selects-trac-intermodal-in-the-denver-salt-lake-city-and-oakland-markets": {
+  "desc": "TRAC Intermodal has announced that it have been selected as Hapag-Lloyd\u2019s chassis provider in the Denver/Salt Lake City and Oakland markets, effective 1/1/27.",
+  "first_seen": "2026-12-17T00:24:17Z",
+  "iana": [],
+  "scanned": 3,
+  "title": "Hapag-Lloyd selects TRAC Intermodal in the Denver/Salt Lake City and Oakland markets"
+ },
+ "https://ajot.com/news/mark-it-express-names-finlayson-coo": {
+  "desc": "Mark-It Express, the Midwest\u2019s largest independent, asset-based intermodal drayage provider, announces it has promoted Scott Finlayson to Chief Operating Officer from Vice President.",
+  "first_seen": "2026-12-17T00:24:17Z",
+  "iana": [],
+  "scanned": 3,
+  "title": "Mark-It Express names Finlayson COO - American Journal of Transportation"
+ },
  "https://ajot.com/news/union-pacific-earns-top-honors-from-customers-for-service-excellence": {
   "desc": "When customers recognize Union Pacific for outstanding service, it's more than an award.",
   "first_seen": "2026-12-16T06:01:42Z",
@@ -141,6 +155,13 @@
   "iana": [],
   "scanned": 3,
   "title": "US cities warn of UP-NS merger rail congestion"
+ },
+ "https://arup.com/news/december-2026": {
+  "desc": "New York City Economic Development Corporation (NYCEDC) selected Arup, a global built environment consultancy, to provide engineering services for the rehabilitation of the Arthur Kill Lift Bridge, the world\u2019s longest vertical lift span bridge.",
+  "first_seen": "2026-12-17T00:24:17Z",
+  "iana": [],
+  "scanned": 3,
+  "title": "NYCEDC selects Arup to lead rehabilitation design of Arthur Kill Lift Bridge, the longest ..."
  },
  "https://automotiveworld.com/news/eu-agrees-weights-and-dimensions-rules-for-heavy-trucks": {
   "desc": "",
@@ -239,6 +260,13 @@
   "iana": [],
   "scanned": 3,
   "title": "Port of Itaja\u00ed handles 407,400 teu in ten months, beating 2025 total"
+ },
+ "https://container-news.com/maersk-updates-intermodal-fuel-fees-across-dach-region": {
+  "desc": "Maersk updates intermodal fuel fees in Germany, Austria and Switzerland, with surcharge levels ranging from 5% to 10% from 21 December.",
+  "first_seen": "2026-12-17T00:24:17Z",
+  "iana": [],
+  "scanned": 3,
+  "title": "Maersk updates intermodal fuel fees across DACH region - Container News"
  },
  "https://container-news.com/medlog-develops-new-intermodal-terminal-in-australia": {
   "desc": "MEDLOG is developing the Wumbulgal Intermodal Terminal in Australia, strengthening regional rail freight connections with the Port of Melbourne.",
@@ -394,6 +422,13 @@
   "scanned": 3,
   "title": "Rail Volumes Hit Records While Truckload Stays Tight"
  },
+ "https://finance.yahoo.com/economy/articles/railcar-shortage-ahead-200-000-215546821.html": {
+  "desc": "Rail freight is surging, but the railcar replacement math is getting tight. Trinity Rail says about 200,000 railcars are 40+ years old, while the industry expects only 30,000-35,000 new builds in 2027. In this FreightWaves Today segment, Bill Stephens breaks down week 49 rail traffic gains, record intermodal and chemical strength, and why tighter truck [\u2026] The post Railcar Shortage Ahead? 200,000 Old Cars Face Replacement appeared first on FreightWaves.",
+  "first_seen": "2026-12-17T00:24:17Z",
+  "iana": [],
+  "scanned": 3,
+  "title": "Railcar Shortage Ahead? 200,000 Old Cars Face Replacement - Yahoo Finance"
+ },
  "https://finance.yahoo.com/economy/articles/u-rail-traffic-surges-best-194008029.html": {
   "desc": "U.S. rail traffic and intermodal volumes surged to record-breaking levels this November, driven by heavy gains in carload commodities and industrial steel shipments. Bill Stephens, editor of Trains Magazine, breaks down the latest Association of American Railroads (AAR) weekly and monthly reports, analyzing what intermodal\u2019s historic performance means for holiday peak shipping and macroeconomic freight [\u2026] The post U.S. Rail Traffic Surges: The Best November Ever appeared first on FreightWaves.",
   "first_seen": "2026-12-11T10:58:24Z",
@@ -414,6 +449,20 @@
   "iana": [],
   "scanned": 3,
   "title": "Union Pacific\u2013Norfolk Southern merger: Regulator sets timeline for 54 condition requests"
+ },
+ "https://finance.yahoo.com/markets/commodities/articles/la-import-surge-december-could-215750268.html": {
+  "desc": "LA import demand is still hot in December, and that\u2019s not normal. Bookings into Los Angeles and Long Beach are running above last year, Southern California truckload rejections have roughly doubled, and rail is taking the overflow. This breakdown covers what strong import bookings mean for LA, Long Beach, drayage, transloading, outbound truckload capacity and [\u2026] The post LA Import Surge in December Could Stretch Peak Into Q1 appeared first on FreightWaves.",
+  "first_seen": "2026-12-17T00:24:17Z",
+  "iana": [],
+  "scanned": 3,
+  "title": "LA Import Surge in December Could Stretch Peak Into Q1 - Yahoo Finance"
+ },
+ "https://finance.yahoo.com/markets/commodities/articles/weekly-rail-intermodal-volume-7-183000732.html": {
+  "desc": "U.S. rail traffic rose 6.3% from a year earlier as eight of 10 carload commodity groups grew. The post Weekly rail intermodal volume up 7% as steel, vehicles lead carload growth appeared first on FreightWaves.",
+  "first_seen": "2026-12-17T00:24:17Z",
+  "iana": [],
+  "scanned": 3,
+  "title": "Weekly rail intermodal volume up 7% as steel, vehicles lead carload growth"
  },
  "https://finance.yahoo.com/markets/stocks/articles/3-u-transport-stocks-could-021305752.html": {
   "desc": "Fuel costs have slipped just as inflation worries eased, and that combination is quietly reshaping the odds for U.S. transportation and travel stocks. Cheaper gasoline and diesel can ripple through freight rates, ticket prices, and profit margins, creating opportunities and traps that are easy to miss. This article walks through three stocks exposed to the latest inflation and energy shock and explains why their stories deserve a closer look right now. The stocks covered below are only a...",
@@ -443,6 +492,13 @@
   "scanned": 3,
   "title": "106,500 Trucks Gone: What FMCSA Data Misses - FreightWaves"
  },
+ "https://freightwaves.com/news/la-import-surge-in-december-could-stretch-peak-into-q1": {
+  "desc": "LA import demand is still hot in December, and that\u2019s not normal. Bookings into Los Angeles and Long Beach are running above last year, Southern",
+  "first_seen": "2026-12-17T00:24:17Z",
+  "iana": [],
+  "scanned": 3,
+  "title": "LA Import Surge in December Could Stretch Peak Into Q1 - FreightWaves"
+ },
  "https://freightwaves.com/news/rail-rates-up-10-the-2027-freight-market-warning": {
   "desc": "Rail contract rates are projected to jump 8% to 10% in 2027 even as service speeds slow down. Dr. David Correll breaks down the freight rail outlook,",
   "first_seen": "2026-12-16T17:26:14Z",
@@ -467,6 +523,15 @@
   ],
   "scanned": 3,
   "title": "US shut out of Panama Canal's $2.6B container terminals plan - FreightWaves"
+ },
+ "https://freightwaves.com/news/weekly-rail-intermodal-volume-up-7-as-steel-vehicles-lead-carload-growth": {
+  "desc": "U.S. rail traffic rose 6.3% from a year earlier as eight of 10 carload commodity groups grew.",
+  "first_seen": "2026-12-17T00:24:17Z",
+  "iana": [
+   "IANA"
+  ],
+  "scanned": 3,
+  "title": "Weekly rail intermodal volume up 7% as steel, vehicles lead carload growth - FreightWaves"
  },
  "https://globaltrademag.com/how-tariffs-and-global-trade-shifts-move-the-gold-price": {
   "desc": "Tariffs are taxes imposed on imported goods, typically designed to protect domestic industries or influence international trade...",
@@ -510,6 +575,13 @@
   "scanned": 3,
   "title": "BNSF and UP Lead U.S. Railroads in Trains Held Short, USDA Data Show - IndexBox"
  },
+ "https://indexbox.io/blog/us-and-north-american-rail-traffic-rises-in-week-ending-december-12-2026": {
+  "desc": "U.S. rail traffic increased 6.3% year over year in the week ending December 12, 2026, with growth in carloads and intermodal units. North American traffic rose 7.1%, while year-to-date volumes also increased across the United States, Canada and Mexico.",
+  "first_seen": "2026-12-17T00:24:17Z",
+  "iana": [],
+  "scanned": 3,
+  "title": "U.S. Rail Traffic Up 6.3% in Week Ending December 12, 2026 - IndexBox"
+ },
  "https://indexbox.io/blog/usda-data-shows-intermodal-freight-leading-weekly-train-speeds-1": {
   "desc": "USDA AgTransport data for the week ended December 4, 2026 shows intermodal freight with the fastest average train speeds, led by Union Pacific at 33.2 mph, while manifest, coal and grain categories trailed.",
   "first_seen": "2026-12-10T19:52:25Z",
@@ -530,6 +602,13 @@
   "iana": [],
   "scanned": 3,
   "title": "Canada's Largest Railway Company Just Got Its First Battery-Powered Locomotive"
+ },
+ "https://joc.com/article/dat-xeneta-partner-to-provide-end-to-end-pricing-options-6341339": {
+  "desc": "While the two platforms will remain separate, the partnership could help shippers identify where they are paying above-market rates across their transportation network to determine which contracts to renegotiate.",
+  "first_seen": "2026-12-17T00:24:17Z",
+  "iana": [],
+  "scanned": 3,
+  "title": "DAT, Xeneta partner to provide end-to-end pricing options | Journal of Commerce"
  },
  "https://joc.com/article/freight-industry-unmoved-by-fmcsa-broker-transparency-proposal-6338370": {
   "desc": "Shippers, brokers and carriers appear to be holding firm on long-held positions as the Federal Motor Carrier Safety Administration seeks compromise on regulations governing pricing transparency",
@@ -558,6 +637,13 @@
   "iana": [],
   "scanned": 3,
   "title": "Union Pacific (NYSE:UNP) Faces A Longer Merger Road As Rivals Pile On Conditions"
+ },
+ "https://kentucky.com/news/business/article318591438.html": {
+  "desc": "",
+  "first_seen": "2026-12-17T00:24:17Z",
+  "iana": [],
+  "scanned": 3,
+  "title": "Maersk Line to modernize, add capacity to fleet shipping US military, humanitarian cargo"
  },
  "https://kgw.com/article/traffic/union-pacific-merger-portland-railroad-crossing-traffic-backup-letter-congress/283-314c91a0-ad81-466a-8f41-b38979c165c2": {
   "desc": "",
@@ -758,6 +844,20 @@
   "scanned": 3,
   "title": "Norfolk Southern, Union Pacific proposed merger hits new speed bump"
  },
+ "https://msn.com/en-us/news/other/penndot-to-invest-39-million-toward-rail-freight-improvement-projects-in-3-central-pa-counties/ar-AA2jI94L": {
+  "desc": "",
+  "first_seen": "2026-12-17T00:24:17Z",
+  "iana": [],
+  "scanned": 3,
+  "title": "PennDOT to invest $3.9 million toward rail freight improvement projects in 3 central Pa. counties"
+ },
+ "https://msn.com/en-us/news/other/penndot-to-invest-44m-in-rail-freight-projects-across-pennsylvania/ar-AA2jHjFH": {
+  "desc": "",
+  "first_seen": "2026-12-17T00:24:17Z",
+  "iana": [],
+  "scanned": 3,
+  "title": "PennDOT to invest $44M in rail freight projects across Pennsylvania"
+ },
  "https://msn.com/en-us/news/other/regulators-order-review-of-statements-supporting-union-pacific-norfolk-southern-merger/ar-AA2jnf3G": {
   "desc": "",
   "first_seen": "2026-12-12T05:58:56Z",
@@ -953,6 +1053,10 @@
   "first_seen": "2026-12-07T15:53:40Z",
   "title": "Hattiesburg Amtrak ridership up 86% since 2022. Here's where travelers go"
  },
+ "https://news.google.com/rss/articles/CBMi8gFBVV95cUxOcmJYb3V3T3BxQWppSXFKS1FLMWI5cXdjMk5BZWhBZE5wWm9scmJySHZObV96LVZVVTdCczkyek1MejdWbzBMb1VHeS1SaGtWdUk2SzFFa1NVUFp5dGdfM2M5eTJrSUw4dHJnMVMybnUwNTF2bnBqczhyZ29vQ2dPa2IyM0tqV2dVUUlRMk5abm1hSlZNTHZhYjBRZGtnNGF1aGR6LUFrbDVKZ1FJNWRVYVNVdjJ2cDJScTQ0Qjc0emgySC1OcXdZcWlXRV9OOTFYTkFZa1ZaWEk3Ulp3M1hseDRWTEtKRHRJa1NhREhyaDIydw?oc=5": {
+  "first_seen": "2026-12-17T00:24:17Z",
+  "title": "Luzerne County\u2019s Transportation Authority pursuing purchase of downtown Wilkes-Barre lot for bus hub"
+ },
  "https://news.google.com/rss/articles/CBMi9AFBVV95cUxPVXVvZnhpTXdoX19STWNhUzVtTmJiYUlmMHdZRldQT1VwWEllamtLMThKVXVqbmxMSkE1dHljM2lyWDI4QmVxejJiQmJmcDBSQUJick5BQW8wUFZmUmhid051Tlp3blIxZVlqNUdYVUw5VDlsNWZrbWxWeGFvM1pRMWZCTEdLdU5vYjR1VmlGd0kyOTVXOWJUcm9kVmZBOGh3OU96T25qLUhfVkJ1V2RxN3J2NjVBSDZCUmRFUWtfWG9GejNNbXQ4blpSeTZvYndQQXI1b2FqV3o5UW5UdGlJemQtNEJEOUxpX0tWd3VjUnZWQU94?oc=5": {
   "first_seen": "2026-12-11T10:58:24Z",
   "title": "Huntsville\u2019s International Intermodal Center celebrates 40 years"
@@ -1001,6 +1105,10 @@
   "first_seen": "2026-12-16T17:26:14Z",
   "title": "Schneider Fast Track delivering 95% on time in first year"
  },
+ "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5hSDhWRk9IXzk1cEFiOERuOFZIdF83RVpnaEpGM191R3pwcFZGS2dyZUhacUtzVkFiZTM3aXMtSnoybFBJbC1oZVpPSUpaRWFteEJ4d0oyY0ZUT0tBVWNvTlFB?oc=5": {
+  "first_seen": "2026-12-17T00:24:17Z",
+  "title": "2026 SONAR Wrapped"
+ },
  "https://news.google.com/rss/articles/CBMiZkFVX3lxTE02bll6a1gwOVNUQzZMYlN2NkxFaUpoeERzd0RXVUVlT1dROHhXWURYeTdWal82ck5iUHEwaWNnMjZtNGl2UFZoSTRHQ0hFVkRtaXRwRzBQRmFOUDV4aURIOVN4aXRSUQ?oc=5": {
   "first_seen": "2026-12-12T05:58:56Z",
   "title": "Hudson River Tunnel Section Archives"
@@ -1028,6 +1136,18 @@
  "https://news.google.com/rss/articles/CBMibEFVX3lxTE04eURIeHVWeEdoOTBicFE5RFFEbnhDOG02VFZWd003RUZzMy1TZFFYdlZyZUpBS3h3bTRMRUVhMGp2c0dGNzlFdkVqZGRoaTRPYmdjZmdYLXB1ZDVxcmtIVW01ek8yc1JVRWY3ZA?oc=5": {
   "first_seen": "2026-12-16T17:26:14Z",
   "title": "CMC expands Dallas reefer services"
+ },
+ "https://news.google.com/rss/articles/CBMibEFVX3lxTE5yWGczWjU0b2xleVhPRExYaU9Ha1M4RWp5dFJJZ1d4WDZOMnVyQXcxY2dHeUhKRFA1YWkzb2lXOFZqazI5SE5ub19DRXVZQUxNWUc3cjRNWXNzOHBHYUlyNlhKQUswbGwzVWkwUg?oc=5": {
+  "first_seen": "2026-12-17T00:24:17Z",
+  "title": "Maersk Line to modernize, add capacity to fleet shipping US military, humanitarian cargo"
+ },
+ "https://news.google.com/rss/articles/CBMibkFVX3lxTE5iQ3d6aVNUM0ppZnZpZll4Y1lmRFVZQ091SWNNTUxiTlE3OFN0Rkx3dWdkMkNjVFVhaWhSaXRTeG5Hc21aYjVhWTBmUTRnOVlxamR2SWNHdlJtaFNmWE5CcFBEdEYwNFVMWXpxUjhn?oc=5": {
+  "first_seen": "2026-12-17T00:24:17Z",
+  "title": "Mark-It Express names Finlayson COO"
+ },
+ "https://news.google.com/rss/articles/CBMibkFVX3lxTFByZzNscDBLQnBQWnB5RVVjaE0zazQ5TjFJdXUzQ1V0NVlGc3BpNjdFRWFyODV0NW1JaHZYdnVfMXFPVkZWUVRlUGdiZk1KeUE0bzZwdUJJNlNidWExaXZYb2dlMW5rT3dxT3JfNFdn?oc=5": {
+  "first_seen": "2026-12-17T00:24:17Z",
+  "title": "NRS: Interview With Chairman and CEO Francis J. Walsh III About Growing a Family-Owned Logistics Company"
  },
  "https://news.google.com/rss/articles/CBMid0FVX3lxTFAxY1BCbjZFMEJqYzRsemp1Uzdsd1psUnJsLXhnSkZIU3paMzJXY19Tek1mYUNWVEpWUEVmOWJzNnVZQVo3M253YnUxUDFDdU43T2hxNU9CZXdSYUlaNjNMYVFlbzg0TDB1blRQNlJkN1Z0eHlidHpR?oc=5": {
   "first_seen": "2026-12-08T22:37:09Z",
@@ -1173,6 +1293,10 @@
   "first_seen": "2026-12-16T17:26:14Z",
   "title": "CII presents Connie Award to Georgia Ports CEO Griff Lynch"
  },
+ "https://news.google.com/rss/articles/CBMiigFBVV95cUxPSFctN2NDNHk4alpNQnRTanJ4dnZvVmhoaGtJWERGTjFoaV9FU1VOamJfNFVPRm0wdDBhMzdYVUtVZDhKZ3NTekJRZmhqbTliQy1KR3JPN0JXZWlJRndITjZFbXZfUFFFNEdYci1qTDhyRWRLVExvcFYtV1dqSUNCVUY5QnIwbUlvRVE?oc=5": {
+  "first_seen": "2026-12-17T00:24:17Z",
+  "title": "Maersk updates intermodal fuel fees across DACH region"
+ },
  "https://news.google.com/rss/articles/CBMiigFBVV95cUxQSHlPUnBhUHdVYjVVcEZBVVBwRUoxbkJ3QkVQZ3BpQnJ2TGZhNVdELTNybndHM2lHb3JmUXg4R0JlY3NqWHJENnU1SzBQWnlRM3J2Qk9CTjMyWHdvNjh3eS1CVkZDZF9vMDdiSE5IS0FYS3NybDZQQUE1dGF0WG1kTlBfc1hfZmdLRnc?oc=5": {
   "first_seen": "2026-12-08T22:37:09Z",
   "title": "Intermodal sets another U.S. record in November"
@@ -1189,9 +1313,17 @@
   "first_seen": "2026-12-14T14:36:10Z",
   "title": "GB Railfreight will receive new intermodal wagons"
  },
+ "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQbHEyUzJncTRhUnRfRVFZZ0lDUzRUQlhwWmd0YnpwNHlwcFBObDNZcERfRDNKOWRfVjE1OWRCSGNES1FMcjU2d1ptUklxYWJhS3dhbEx4T1NBWnVPaWVndTlFa3BfVHp3eXpId2RRY0lCclo3ZmhNQVFEdnB4TWowX3llVHQ5WkgweGtn?oc=5": {
+  "first_seen": "2026-12-17T00:24:17Z",
+  "title": "U.S. weekly rail traffic continues to show gains"
+ },
  "https://news.google.com/rss/articles/CBMijAFBVV95cUxNMDFKQ2V3QmlZdEdaS0IxZ19WVWhITTBNUzlpTF9rd3A5enlDZWhINENGZjVCZjBZOHZWQmpGNUY3aFVfZERCbGtZaUV0WVJwY2x3UmhJVW1iN1lmTEpLRURycEMzNEdFVURWWlh2SFlmN094M1djNUE0U2JjZXdqbHVnUWtrZFRKYk4wMQ?oc=5": {
   "first_seen": "2026-12-08T22:37:09Z",
   "title": "GB Railfreight Orders 25 Twin Intermodal Wagons"
+ },
+ "https://news.google.com/rss/articles/CBMijAFBVV95cUxNcnM0Wlg2XzhWOVdNZ3JfOC1mSHhJdG1ZcTlOOHg3ZlloZ3ktRWFOb0VXUW1aOEZDMjd1TnJYX0lMNkp2bkd0U2xXOThFbVI3ZFVKRmtVaV8yZkYtOVd4S01iZ0t2N0NJOUNYT1c4N1hOQkF1eVhZNElWTXRaR2IxRmRjRU0ydHRiSkxldQ?oc=5": {
+  "first_seen": "2026-12-17T00:24:17Z",
+  "title": "Rail Rates Up 10%? The 2027 Freight Market Warning"
  },
  "https://news.google.com/rss/articles/CBMijAFBVV95cUxQMTRDUnRhYnRsdVJoZU1TQktpRzltdGVnVHBWcEE2ZDQwYXNqVUw1YmFFSHVJQVBHQW9sbVI0WS0xVHYwd0ZPZ0FYdlBDanNwaDZmSEZIc3otR3RmcERiMHVGV3VIRVhUdk10VXhydXFyUGJHWmFBN3NTTkRqS3NQVEhZVElpcDl4MkNXeg?oc=5": {
   "first_seen": "2026-12-15T12:06:46Z",
@@ -1241,6 +1373,10 @@
   "first_seen": "2026-12-08T22:37:09Z",
   "title": "EPA Finalizes Leak-Repair Exemption for Truck Refrigeration Units"
  },
+ "https://news.google.com/rss/articles/CBMikAFBVV95cUxOMlRaYnQ1Tk5IU1pqZlZkWFk3NmFhTUl4VXRTZkZPcEhzd2tsU1lYVkpvUHJ3NjFKTnVNcE9KcjQ1Vzl2N2NXZzRIOGR5RW5VMHNsQlVJbnRPVU5MVGpvcXpwVkZyczAweVAzZmVZOGNwNVpqWWc2cFNfeExET2tTamp0LVJUeGwzd0lUUV9VMW0?oc=5": {
+  "first_seen": "2026-12-17T00:24:17Z",
+  "title": "AAR: U.S. Rail Traffic Continues Upward Trend"
+ },
  "https://news.google.com/rss/articles/CBMikAFBVV95cUxOVDJyYllITWp3TWlDTkxHWDZoaURfaDFlS3ZacGt3c2RpVlBnRXFrX1hRVXRiYkpQbXNWYlJFYWlpcGRUWkh5MzBVSVNDblBNeEZHaW4tSHBRVGduR0dlY0dmdEs0c1BxLW5DR0pvQ0JwSUd2akJfMUtQSnVIbGhIZGhKbWtiVEpiQl9CSlNWc1g?oc=5": {
   "first_seen": "2026-12-12T05:58:56Z",
   "title": "Cold Chain offers a measured response to UP-NS merger"
@@ -1265,6 +1401,10 @@
   "first_seen": "2026-12-10T01:43:21Z",
   "title": "Weekly U.S. rail traffic continues to beat 2025 levels"
  },
+ "https://news.google.com/rss/articles/CBMikgFBVV95cUxPLVVibGw1S19Ec1RTaXVuNUcwb3NJc0duQnFUeWZhVGgycW8zRWtabndHd3piblhGcndoa3RHbTlrSExuY05KYmhVVVB5VlhoZDdudm9RTm9LT3BjN0QyZllPNm1CSVlldVM3QnNGUnh6dE83Qk9XOXNEcGdFWkY2SUtMcVJTMHB6cFFseEZOS081Zw?oc=5": {
+  "first_seen": "2026-12-17T00:24:17Z",
+  "title": "LA Import Surge in December Could Stretch Peak Into Q1"
+ },
  "https://news.google.com/rss/articles/CBMikgFBVV95cUxPQ2pteHNZVkRlb2dmSGVFeHlhQzRLSE5sT1Blc0xLZmJBU2pmemp1RTh0c3AxMklPOXgwbHNuT1A3dnl0R2p6djNUVFZIYXlvWk1FeEswOHZCeW8wcHVRUzEwenpVa0pfNnlWN3hDbFlpUlowRWZFQmgxeVNXRGFLVVdGOEJxaEIzWE9HZHU5ZllRdw?oc=5": {
   "first_seen": "2026-12-12T05:58:56Z",
   "title": "DCLI receives Union Pacific\u2019s 2026 Sustainability Partner Award"
@@ -1280,6 +1420,10 @@
  "https://news.google.com/rss/articles/CBMikgJBVV95cUxQQ2VvSjJQdlhFUmpOcnRPb2FGLXR2TnVFMnNyTURncW04SHFZMjlJWkRnTDI1S2lZanY5Z0tvRWZMbFpRZ18tQnBBVDJKQ3c5MC1uLTFrdEEtLWRkTTdEX3A5c2tZUzlTLW9sbmJpMV9zYVdUMGRsU0ZzUlZ1YVA3eW5vR1VPSEgta19QSFZyUWZnSDc0MXgzV1l2LWo5XzVaU1dzVENuTzM4RjROZlhGT3l2Wm1QTTVBaHJFR1NRTm9iUUpmejlzMUpXaGFJUDdjdmk4VmpCYTV5UEtpWEhreVk2WGtGSFB3em9Zc08tazAxY3RHRFI5bXJxVDZENXcwMFFiRUlybUVGR0tpX0RWcnVB0gGXAkFVX3lxTE5lZGRLajZFMk40WVBOdjdSNG5EelhuOFNiTm5GeklXNUFnNlBzQjBwNmlubV90SzgxUDFyMW04c0xWTWlmZ1p0QjUtYXAzbFhqX1o1VmJ1bF9nUF9FbzIyV0hXUW9Qaml0b1lMaTdOMnhMaS1kcVBJVmFXamlrWThPQ1RfcU9velVtZml4dmNDWTZHMnppRkhKaFB4eC1oX3hUVlg3MDVOMldIX3JKSkgzX01aNzJhWmRDOTJRSWRuZzM0MGRDRURpSWNSclVJbHU5bkV4TnNGbGlMRi1abzduLVdHa1l6ME1xaGRVN2txYkpxSFRZVk1QSTdINVZubEY0bkN1WkJla1YxWjlXM0t1WHEtNVgxVQ?oc=5": {
   "first_seen": "2026-12-16T17:26:14Z",
   "title": "Circle Logistics on Pace for 67% Revenue Growth in 2026, Sets 2027 Focus on Specialized Freight and Cross-Border"
+ },
+ "https://news.google.com/rss/articles/CBMikwFBVV95cUxON1luNzdiOWR4Uk45RV9zenc3My1teE11SjEwVUM0dktobk1JZER1QnYteW9KRFVjQkFpM1QySzBIbElYLTdZdWg2WWNKV3owN25Xa1FFX0lFUGFuN2Zya3JCMG5RX0UzYmp2WWdkX3JLaDJndDBLUWF4WHc4aE5DeTBZS2tta2lNdUkxM1BfZmM0SUU?oc=5": {
+  "first_seen": "2026-12-17T00:24:17Z",
+  "title": "Railcar Shortage Ahead? 200,000 Old Cars Face Replacement"
  },
  "https://news.google.com/rss/articles/CBMikwFBVV95cUxPQmlqaUVNdHY4QnlrOGFXTEtES3c4TEs0RWxvTkhGR2hBZkRGM3lLTkhkc0JCRUpOSUtXdkFFdy12QXVyNzFoN1pJV0YwY1dPNHdrcUdMVHl3OUJkT1hkaGUzMWV3WDZBdGpqUUx4SmZFeGxQX05mMzhnRkwxSFZUTnZnNzVTNnh6VkFuOU1vX3ZJNjA?oc=5": {
   "first_seen": "2026-12-15T12:06:46Z",
@@ -1324,6 +1468,10 @@
  "https://news.google.com/rss/articles/CBMilgFBVV95cUxOdWJGTFkwRXFhNUFZS0pReUxuQ000R0tWTDJnRnhXd1lZdjhJOHhPcy1DclJrTzREOEp5V3ZieElvNWxQTmNUd3lCN3JtTEtkWFhWTXhPRVo2b1ZiMEpGclg5REpzQ2ZjMDlQN19BV0lvV1owY09Qa080OEVvdEVEVWhoMXAweHp0OGIyWllselVXdTZPUkE?oc=5": {
   "first_seen": "2026-12-10T01:43:21Z",
   "title": "Class I Rail Service: Mixed Speed Gains and Dwell Shifts - News and Statistics"
+ },
+ "https://news.google.com/rss/articles/CBMilwFBVV95cUxOeDUzaWw4UEpPYzRUaVlXcG5wTmliaVItZ18zLTlmblBianp4a29QanMzTFB3djZhc2ZBczRaZmdOemNsZ3VOcVRzN29vTHp6TURZbzhTeGZCSU9ES1lkUXZkR0VLSjRJWEd3NkZmOUZ0OXAyQzAyUHVyOFo2NW9WMlF3bGcwNW00QThEMUpkUm1mN05uMjFv?oc=5": {
+  "first_seen": "2026-12-17T00:24:17Z",
+  "title": "DAT, Xeneta partner to provide end-to-end pricing options"
  },
  "https://news.google.com/rss/articles/CBMilwFBVV95cUxQV3k5LThLcUZuUmRQZ05iZ21yZ05NRmxfQk5UbDJVR2VwV2M0RWpxNC1NbUk4NGtNaWlJNEJZM21hakVrQ1ItVFZqREFMLXF3LW1ac1h5aUJDeDBPU3piQmUtemd4Ym5JaVZSZFZ4Uzk0Q3FNWDZKa3gyR2VxcTV2cWVhRWF0Sll6TkdsUVFON29lenhuUElJ?oc=5": {
   "first_seen": "2026-12-07T15:53:40Z",
@@ -1537,6 +1685,10 @@
   "first_seen": "2026-12-08T22:37:09Z",
   "title": "New MEDLOG Australia Wumbulgal freight terminal"
  },
+ "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNekJtcTc2SjZ4SXVaa1dfeGpwSElSdS0yeHJfek9EUEwtNVdfN0pzTjhjX19wd2Z2N25FaDBaVUZObHpzYVRrdzd4YzM4MFd3dG1aYk8yTkJGd3BfeXBjbEZZQWRheHpJVEdrN09RS0xIbHhDVXZ6X3Y0OURYQWlDMDNVdTJLM2J4alNZMV9BSExsRnBHWXIzRExLdzF3MFNlN3gtTTQycE8?oc=5": {
+  "first_seen": "2026-12-17T00:24:17Z",
+  "title": "Spain and Portugal examine rail motorway potential at 12 ports"
+ },
  "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPUzV0ZjQwenhlaGRsQkNzekMxNlZzSDExYjZ4VDFZUDREdkZTRnktUXVPQWR6ckdxRUZLTDVKTUowUHVLUkIxVzF2RHI1dkZjNjdLZXdxTmNubXpaa24wTVhRTXRRWFkxclVvWnIxbzNXVzlHS3o3VGJ5ekN6X0N1NGV5d3lZdFY2bm9NMTBpRFdxOUdzUlRiSU9jdWdSOTJ4RzdvRzdzaGQ?oc=5": {
   "first_seen": "2026-12-10T19:06:48Z",
   "title": "Record US West Coast imports test the limits of inland rail networks"
@@ -1544,6 +1696,10 @@
  "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQYUg3aVIwLTFjV1BHaWZhb1lKbThvMTNXWGVkZmtPLWpFeDZ2c213NHhRVFRkX1NIRkJVWFFVVU1BMHhQdDl2N1ctNW9hRE5hYVZPc1JySEF0Q1Fjck9QQ1F0RFhZR0hRT3kwaTExR2VkUU5TUmlva000eTZ2WTBCXzVvdS1LLVpaTms0STk0UDVqcWtON3E2cHg3eGNpcWo0aG5seFl4c1g?oc=5": {
   "first_seen": "2026-12-12T05:58:56Z",
   "title": "Rail volumes climb 7.7% in Week 48, led by double-digit intermodal growth"
+ },
+ "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOb011UUZiRHBYdThTd3Q4Q3NjVnlzUG14YndEU3dsdEVPeTVUMDNMV21hRkRidmJ3cFJHc0NScU1iNlRpc0wxMmJiVzdZQVNjdWw4UDVNM2loV0V3cEdNeVhLZjE4YWY0enRnRFA0V2Z5bjV1M1c4OE5BQUdzZ2lyWGNwZ0xBUGdNUkVXZ05kbHNKMUs1dFVTZ1o3SDFZQ2xVdy1KVzhHWV9lZw?oc=5": {
+  "first_seen": "2026-12-17T00:24:17Z",
+  "title": "Weekly rail intermodal volume up 7% as steel, vehicles lead carload growth"
  },
  "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQQnktcm13bHpCTFgwOVVrRVNhbkg0R205SE1scmRRY2Fqc25xUUE3eW11Rkx3LXJjY1pweU9YLXY4dXhJa3VDTzU4UWxDYUhsN0hkSEtLMnhHc1VIQlVuVkEwbS1naDhyQ2NLYmFITm5sdU5PdWRwT3BaZVBvYlZEdGlRbzBlT003aXJUcmVkMFBDdWd1eURJSzRQbkJqbGJZYklsN0RpRDRTQQ?oc=5": {
   "first_seen": "2026-12-15T12:06:46Z",
@@ -1809,6 +1965,10 @@
   "first_seen": "2026-12-10T01:43:21Z",
   "title": "Q&A: Janelle Griffith, Managing Director, Global Logistics Practice Leader, at Marsh Risk"
  },
+ "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPQ0tud25ZOENRTkpKVkdOU3ZwcHJxYXZIY0FhX29HWUJSaHItVEloRjNRUnNrTDRmQUg0UHRaWHRGZjBnZTd4SkZCeHFLbHpfcnQxUS0tckNaaTQ2cDZ2UzBkUDJGbGNDWnV4aGUwYXM0OTBfSnM2N0k0TUFxa211SElmemp2akdtYWFrcjIwRzhZaWR1MzhIRnhvWWlMbEdtVnVkTGM0Y09wb2Fua1V1eFN2bkJzUVVhRHh0Rlo5MmI?oc=5": {
+  "first_seen": "2026-12-17T00:24:17Z",
+  "title": "Global Trade, Tariffs, and Cross-Border Agility"
+ },
  "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPT0hWSGFwZVhlWmpKMW9nZkhsQVBlQllNZXJXdjZFd2NrZ20zeTZqR0xtRGJ2QVI2US1LdGFzU1V5TVE3VnpJalRkbTVJVGstLVY5YlF2SGlub01EN3UxaVBlY2hwLVhqMWE4UmtYVFlVOWRzQ0FUYk96NVJ3dzVzZ1lIN3dhR1pOXzVYX0NGRHpObHYtWlJqa1dCUXp4TG5IdV9vUWVJS3pVQUVzcHgxd2xlWXctV3JKenpjZUZnbU8?oc=5": {
   "first_seen": "2026-12-10T19:54:07Z",
   "title": "Can Recycling Fuel Help America Realize its Nuclear Ambitions?"
@@ -1832,6 +1992,10 @@
  "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPYlhPclVQWHp0SFA0c0FVVE5UVU1jdUNlelpmcWs0eXotRWFwQ3J3T091MjF4MVVrNU5vaFlDNjlwdTFvT3ktNmVqZlJielZiRlBPZTdTTnk3MDladXpQWVBzVzN0cVJxRXI2elJCdXdYeFR2bUt1eV9qOUctdWhiQjcwVnVXMG9rOUdOZ3dETXBmTnBMeUNZS2hqOXJQanp2a1pmTjhudkZwY3hFMHhkeE1WX0p0eGFsQ3FDNFZWTktKZw?oc=5": {
   "first_seen": "2026-12-15T12:06:46Z",
   "title": "UP\u2013NS merger divides North American railroads over competition and network access"
+ },
+ "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQZ2pDeFJtV2dZM0FITVJOSnlYbE9KV2VlSWRjbkpwQU5OdzVKVkE4aVVxcWlKS1ZSRFNjY3ZXTy1abUt3YUhXdEg1a1g5VHNzT0lxS1FPb3JLWWQ4ZFFDLXMyT2hTTXRfSlpUSnFUZHowc0FMbDRRa2NpdWRkb0dIX0tuS2VQVzd5ZER5T0pZM3pON1FfZWlVeXVMcVEyNkl2YkZMOXdTTWhCMjVSMjdNaVZIemlIZTdCWnhNV2ZtOXQxdw?oc=5": {
+  "first_seen": "2026-12-17T00:24:17Z",
+  "title": "New EU rules redefine heavy-duty vehicle limits to push zero-emission shift"
  },
  "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPal94UndzOWF4MHpUMmdBczFaYkdJY3Z6Tmt1bUkyRDhHNDdBcnFEaHBzWm5SOEpjYk1CWTdyUFc0alZxNDQ3bVUwOXVMV1NmY0FZZzVNNFVaWW5pNHRGNG5uMy1ONGpqRHNnSkU4aDgyRmUydjNqYWRBcHA5YXhBODhqREtmNkYyc3BkZlJXOERaOWd0Q0ZIaGFEUUVra3d6cUNvZF9WSEotYnRVWTJaSS1acUVSWTF2UXJDRFRXRFZYTUk?oc=5": {
   "first_seen": "2026-12-11T10:58:24Z",
@@ -1896,6 +2060,10 @@
  "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQRFFLdlpjdWxTYlhxNEtvS183V3RVQTNCTi1mNm1zbzJ4ZER6RGRmMlBqZlNheVRsQzRpOE9YNDlqT19sU1ZMWHR5N3k4S3Z2YUhwNGtGRWw5Qko4aUlNbHRDLWJVaGJRaDhaTmlGNVQ5TEZZcnN4N2NINF9NODVKOVF4b2xBTTYzQkpjQkpnNjBPb19nYzFDbVhjOFIzVkR6MzVWQmtsVzZvUGN2TDhRaDBoS200d3ZIb3dVb1Z4NTJfMzRfZFg4NA?oc=5": {
   "first_seen": "2026-12-10T19:21:29Z",
   "title": "Trade, tariffs and policy shifts set the stage for another active year for logistics in 2027"
+ },
+ "https://news.google.com/rss/articles/CBMiygFBVV95cUxONWp4a3pMSGxHUUJyTnpnZlQ1cDlFUXZkQ3VXdjFOelRRZnA0Tm94M0VJQnpTczJwbHBqRVItemJ1TFYzcWRQbDRUY3NvRzZQZDRQMEtYRkNUaDJ0cTZGMlUxWTdpQ2llam51eG9VX1dXRDhYem9ybFVVeGtZTjNIYk5ULUt2emszUHpqd2hEalhfVHZUUHlKaUhOLVdveHNnNVppU2V5R21jUHhlMjV1ZnhxZjJXYVpjUm5tajJ2dWNGclp0TDdrRy13?oc=5": {
+  "first_seen": "2026-12-17T00:24:17Z",
+  "title": "Freight Rail Set Records As Diesel Prices Surged"
  },
  "https://news.google.com/rss/articles/CBMiygFBVV95cUxPbFdaWTc0RHNwMzVaVHlwa3BHRU1zYkxYWEt1VVVDajlMR05YSXR4T1FGa24ySXRvVEhITkNjdEtiaHpWSWdZTmx4X2ZxZDctVllqNWx6Z01LTnR0a1h1T18wUEhGTk9OMzFZT3lHMEItdEVjbzkzYjZIUURpaTYxMjd4SEMyaC13Vm1wMElzQTlCQzMtNnExUHRpR0dnN0lRdWlpY1doYU9sSklNeElWSGNGS192b2VoZ2JENF9mRWxRQ2x5UXpyTVZn?oc=5": {
   "first_seen": "2026-12-12T05:58:56Z",
@@ -1996,6 +2164,20 @@
   "scanned": 3,
   "title": "Velocity breaks ground on Somerton truck hub - GoAutoNews Premium"
  },
+ "https://prlog.org/13190349-cmc-expands-dallas-reefer-services-advancing-its-cold-chain-growth-strategy.html": {
+  "desc": "CMC Expands Dallas Reefer Services, Advancing Its Cold Chain Growth Strategy. Investments in refrigerated equipment, technical expertise and infrastructure address customer needs across key markets - PR13190349",
+  "first_seen": "2026-12-17T00:24:17Z",
+  "iana": [],
+  "scanned": 3,
+  "title": "CMC Expands Dallas Reefer Services, Advancing Its Cold Chain Growth Strategy - PRLog"
+ },
+ "https://prnewswire.com/news-releases/mark-it-express-names-scott-finlayson-chief-operating-officer-302968712.html": {
+  "desc": "/PRNewswire/ -- Mark-It Express, the Midwest's largest independent, asset-based intermodal drayage provider, announces it has promoted Scott Finlayson to Chief...",
+  "first_seen": "2026-12-17T00:24:17Z",
+  "iana": [],
+  "scanned": 3,
+  "title": "Mark-It Express Names Scott Finlayson Chief Operating Officer - PR Newswire"
+ },
  "https://programminginsider.com/chinese-rail-mounted-gantry-crane-suppliers-for-intermodal-terminals": {
   "desc": "SEVENCRANE, Nucleon and Haitai are Chinese suppliers to consider for rail-mounted gantry cranes serving container yards and intermodal terminals. Start with SEVENCRANE for a layout covering rail and road transfers, Nucleon for an initial span and capacity check, and Haitai for a published commissioning reference. Before selecting a supplier, match the crane rails to the [\u2026]",
   "first_seen": "2026-12-16T06:01:42Z",
@@ -2065,6 +2247,13 @@
   "iana": [],
   "scanned": 3,
   "title": "Hondo Economic Development Corporation Helps Secure $8.3 Million Federal Grant ... - Pulse 2.0"
+ },
+ "https://pulse2.com/nrs-profile-francis-j-walsh-iii-interview": {
+  "desc": "NRS is a family-owned, asset-based third-party logistics (3PL) company headquartered in Lyndhurst, New Jersey, operating across drayage, distribution, transportation, and capacity services. Pulse 2.0 interviewed NRS Chairman and CEO Francis J. Walsh III to learn more about his background, the company's technology, and its approach to navigating disruption.",
+  "first_seen": "2026-12-17T00:24:17Z",
+  "iana": [],
+  "scanned": 3,
+  "title": "NRS: Interview With Chairman and CEO Francis J. Walsh III About Growing a Family-Owned Logistics Company"
  },
  "https://qazinform.com/amp/debrecen-ready-to-become-gateway-to-europe-for-kazakhstani-businesses-mayor-says-659ff7": {
   "desc": "The Hungarian city of Debrecen is ready to serve as a gateway to the European market for Kazakhstani businesses, with industrial cooperation, logistics, agriculture, pharmaceuticals and education identified as promising areas for bilateral partnerships, Debrecen Mayor L\u00e1szl\u00f3 Papp told Qazinform News Agency correspondent.",
@@ -2136,6 +2325,13 @@
   "scanned": 3,
   "title": "IRJ Young Rail Leaders Award 2026: Part 2 - International Railway Journal"
  },
+ "https://railmarket.com/news/business/68002-spain-and-portugal-examine-rail-motorway-potential-at-12-ports": {
+  "desc": "Spain and Portugal assess the commercial potential of new intermodal freight services between ports and inland logistics terminals.",
+  "first_seen": "2026-12-17T00:24:17Z",
+  "iana": [],
+  "scanned": 3,
+  "title": "Spain and Portugal examine rail motorway potential at 12 ports - RAILMARKET.com"
+ },
  "https://railmarket.com/news/freight-rail/67690-hector-rail-extends-sca-timber-contract-with-new-higher-capacity-wagons": {
   "desc": "Hector Rail and SCA Skog have agreed to extend their cooperation in roundwood transport across northern Sweden",
   "first_seen": "2026-12-10T19:52:25Z",
@@ -2205,6 +2401,13 @@
   "iana": [],
   "scanned": 3,
   "title": "2027, a Bicentennial to Remember - Railway Age"
+ },
+ "https://railwayage.com/freight/class-i/aar-u-s-rail-traffic-continues-upward-trend": {
+  "desc": "",
+  "first_seen": "2026-12-17T00:24:17Z",
+  "iana": [],
+  "scanned": 3,
+  "title": "AAR: U.S. Rail Traffic Continues Upward Trend - Railway Age"
  },
  "https://railwayage.com/freight/class-i/class-i-briefs-cpkc-csx-5": {
   "desc": "",
@@ -2303,6 +2506,13 @@
   "iana": [],
   "scanned": 3,
   "title": "Note to the 'Blue Wave': Safest Mode the Wrong Target - Railway Age"
+ },
+ "https://realclearmarkets.com/manufacturing-transportation/articles/freight-rail-set-records-as-diesel-prices-surged-2026-12-17": {
+  "desc": "",
+  "first_seen": "2026-12-17T00:24:17Z",
+  "iana": [],
+  "scanned": 3,
+  "title": "Freight Rail Set Records As Diesel Prices Surged - RealClearMarkets"
  },
  "https://registerguard.com/story/news/politics/state/2026/12/11/eugene-airport-coos-bay-port-projects-funding/93181572007": {
   "desc": "",
@@ -2466,6 +2676,13 @@
   "scanned": 3,
   "title": "Victoria\u2019s Secret freight costs rise as some logistics go in-house"
  },
+ "https://t.co/pvggZTUSeG": {
+  "desc": "",
+  "first_seen": "2026-12-17T00:24:17Z",
+  "iana": [],
+  "scanned": 3,
+  "title": "New EU rules redefine heavy-duty vehicle limits to push zero-emission shift - t.co / X"
+ },
  "https://thebrakereport.com/duroline-intermodal-brake-kit-rust-jacking": {
   "desc": "",
   "first_seen": "2026-12-12T05:58:56Z",
@@ -2520,6 +2737,13 @@
   "scanned": 3,
   "title": "Freight volumes slip in October but remain 2.2% above year-ago levels - TheTrucker.com"
  },
+ "https://timesleader.com/news/1771694/luzerne-countys-transportation-authority-pursuing-purchase-of-downtown-wilkes-barre-lot-for-bus-hub": {
+  "desc": "<p>The Luzerne County\u2019s Transportation Authority is pursuing the purchase of a lot on Pennsylvania Avenue to create a new downtown Wilkes-Barre hub for its bus passengers, officials said.</p>",
+  "first_seen": "2026-12-17T00:24:17Z",
+  "iana": [],
+  "scanned": 3,
+  "title": "Luzerne County's Transportation Authority pursuing purchase of downtown Wilkes-Barre lot ..."
+ },
  "https://tradingview.com/news/zacks:280ef38a1094b:0-unp-earns-multiple-customer-awards-for-service-excellence": {
   "desc": "Union Pacific Service UNP continues to earn recognition from several major customers and logistics partners, highlighting its continued focus on service reliability and operational efficiency. The awards cover industries such as automotive, agriculture, food and intermodal transportation, reflectin\u2026",
   "first_seen": "2026-12-16T06:01:42Z",
@@ -2547,6 +2771,13 @@
   "iana": [],
   "scanned": 3,
   "title": "Speakers set for MARS Winter Meeting - Trains Magazine"
+ },
+ "https://trains.com/pro/freight/u-s-weekly-rail-traffic-continues-to-show-gains": {
+  "desc": "WASHINGTON, Dec. 16 \u2014 U.S. weekly rail traffic continues to exceed 2025 levels, with volume up 6.3% for the week ending Dec. 12, 2026. Overall traffic for the week, as reported by the Association of American Railroads, was 551,266 carloads and intermodal units. That included 236,452 carloads, an increase of 5.3% over the same week a year ago, and 314,814 containers",
+  "first_seen": "2026-12-17T00:24:17Z",
+  "iana": [],
+  "scanned": 3,
+  "title": "U.S. weekly rail traffic continues to show gains - Trains Magazine"
  },
  "https://trains.com/pro/mechanical/locomotives/cn-receives-first-battery-electric-locomotive": {
   "desc": "MONTREAL \u2014 Canadian National has received its first battery-electric locomotive, a FLXdrive Switcher from Wabtec. The locomotive, built in Erie, Pa., has a 2.7 megawatt-hour battery system consisting of more than 14,100 battery cells. The railroad says it will be used for switching in Pennsylvania and in service between Conneaut, Ohio, and Pittsburgh on the former Bessemer & Lake Erie. \u201cInnovation is",
@@ -2617,6 +2848,13 @@
   "iana": [],
   "scanned": 3,
   "title": "Union Pacific defends Norfolk Southern merger as boost to competition"
+ },
+ "https://villagerpublishing.com/denver-company-plays-central-role-in-complex-space-telescope-upgrade": {
+  "desc": "",
+  "first_seen": "2026-12-17T00:24:17Z",
+  "iana": [],
+  "scanned": 3,
+  "title": "Denver Company Plays Central Role in Complex Space Telescope Upgrade - The Villager"
  },
  "https://wisevoter.com/world/us/2026/12/08/intermodal-freight-volume-december-2026": {
   "desc": "IANA's Intermodal Volume Index shows a 0.2% monthly decline, and its economics director expects volumes to stay near current levels in 2027.",
