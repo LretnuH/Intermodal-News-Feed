@@ -1,4 +1,11 @@
 {
+ "http://progressiverailroading.com/intermodal/news/Georgia-Ports-orders-more-cranes-for-Ocean-Terminal--78277": {
+  "desc": "Railroad industry news about: Georgia Ports Authority, ship-to-shore cranes, Konecranes, Griff Lynch, Ocean Terminal. From the editors of Progressive Railroading Magazine",
+  "first_seen": "2026-12-18T16:34:34Z",
+  "iana": [],
+  "scanned": 3,
+  "title": "Georgia Ports orders more cranes for Ocean Terminal"
+ },
  "http://progressiverailroading.com/intermodal/news/IANA-index-ticks-up-in-December--78220": {
   "desc": "Railroad industry news about: Intermodal, IANA, Intermodal Association of North America, freight, data. From the editors of Progressive Railroading Magazine",
   "first_seen": "2026-12-08T22:37:09Z",
@@ -317,6 +324,13 @@
   "scanned": 3,
   "title": "CMC adds reefer repair services at Dallas depot and expands Port Houston yard to 40 acres"
  },
+ "https://container-mag.com/update/imo-approves-revised-ctu-code-first-update-since-2014": {
+  "desc": "",
+  "first_seen": "2026-12-18T16:34:34Z",
+  "iana": [],
+  "scanned": 3,
+  "title": "IMO approves revised CTU Code, first update since 2014 - Container Management"
+ },
  "https://container-mag.com/update/port-of-itaja-handles-407400-teu-in-ten-months-beating-2025-total": {
   "desc": "",
   "first_seen": "2026-12-10T19:16:36Z",
@@ -330,6 +344,13 @@
   "iana": [],
   "scanned": 3,
   "title": "Tideworks names former Uber AI Solutions chief Dan Carpenter as CEO"
+ },
+ "https://container-news.com/cmc-expands-reefer-services-in-dallas-as-us-cold-chain-investments-accelerate": {
+  "desc": "CMC expands reefer maintenance and repair services in Dallas\u2013Fort Worth while investing in Houston depot capacity and Genset Express services.",
+  "first_seen": "2026-12-18T16:34:34Z",
+  "iana": [],
+  "scanned": 3,
+  "title": "CMC expands reefer services in Dallas as US cold chain investments accelerate"
  },
  "https://container-news.com/maersk-updates-intermodal-fuel-fees-across-dach-region": {
   "desc": "Maersk updates intermodal fuel fees in Germany, Austria and Switzerland, with surcharge levels ranging from 5% to 10% from 21 December.",
@@ -555,6 +576,13 @@
   "scanned": 3,
   "title": "Weekly rail intermodal volume up 7% as steel, vehicles lead carload growth"
  },
+ "https://finance.yahoo.com/markets/stocks/articles/3-trucking-dividend-stocks-could-201732546.html": {
+  "desc": "After years of weak pricing, truckers are finally holding the leverage as capacity shrinks and contract bids climb. Three carriers pay modest yields, but their cash flow tells a bigger story about who can keep raising payouts while rivals scramble.",
+  "first_seen": "2026-12-18T16:34:34Z",
+  "iana": [],
+  "scanned": 3,
+  "title": "3 Trucking Dividend Stocks That Could Benefit From Higher Freight Rates in 2027"
+ },
  "https://finance.yahoo.com/markets/stocks/articles/3-u-transport-stocks-could-021305752.html": {
   "desc": "Fuel costs have slipped just as inflation worries eased, and that combination is quietly reshaping the odds for U.S. transportation and travel stocks. Cheaper gasoline and diesel can ripple through freight rates, ticket prices, and profit margins, creating opportunities and traps that are easy to miss. This article walks through three stocks exposed to the latest inflation and energy shock and explains why their stories deserve a closer look right now. The stocks covered below are only a...",
   "first_seen": "2026-12-11T10:58:24Z",
@@ -680,6 +708,13 @@
   "scanned": 3,
   "title": "EU strikes deal on longer and heavier trucks - HGV Ireland"
  },
+ "https://hsfkramer.com/notes/energy-and-infra-consenting/2026-posts/Blog-post-template-text-only-version0": {
+  "desc": "",
+  "first_seen": "2026-12-18T16:34:34Z",
+  "iana": [],
+  "scanned": 3,
+  "title": "DCO pre-application reforms: more flexibility, but is the process getting faster?"
+ },
  "https://inboundlogistics.com/articles/12-ways-to-leverage-expedited-shipping": {
   "desc": "No longer just a last-minute fix for costly mistakes, expedited shipping is becoming a powerful strategic tool. Here are 12 guidelines to get the most from fast delivery options.",
   "first_seen": "2026-12-11T10:58:24Z",
@@ -792,6 +827,13 @@
   "scanned": 3,
   "title": "SporTran breaks ground on autonomous mobility campus in Shreveport | Community - KTBS"
  },
+ "https://kxly.com/news/overnight-rolling-slowdowns-on-i-90-in-spokane-begin-tonight/article_81b61304-43e7-489c-a55d-04c6bc8905d9.html": {
+  "desc": "SPOKANE, Wash. \u2014 Drivers traveling on Interstate 90 through Spokane should prepare for overnight delays beginning Thursday as Avista crews remove overhead power lines crossing the freeway.",
+  "first_seen": "2026-12-18T16:34:34Z",
+  "iana": [],
+  "scanned": 3,
+  "title": "Overnight rolling slowdowns on I-90 in Spokane begin tonight | News - KXLY.com"
+ },
  "https://kxly.com/news/spokane-man-charged-with-vehicular-assault-for-crash-on-i-90-saturday-night/article_bc8373a8-0402-4de1-8364-94810f174952.html": {
   "desc": "SPOKANE VALLEY, Wash. -- A Spokane man is being charged with vehicular assault for a crash that happened on eastbound I-90 Saturday night.",
   "first_seen": "2026-12-14T14:36:10Z",
@@ -815,6 +857,13 @@
   ],
   "scanned": 3,
   "title": "IANA\u2019s Intermodal Volume Index forecasts slight December volume, with 2026 growth remaining strong"
+ },
+ "https://logisticsmgmt.com/article/u.s_rail_carload_and_intermodal_volumes_post_annual_gain_for_week_ending_december_12_reports_aar": {
+  "desc": "Rail carloads, at 236,452, posted a 5.3% annual gain, and intermodal containers and trailers, at 314,814 units, posted a 7.0% annual gain.",
+  "first_seen": "2026-12-18T16:34:34Z",
+  "iana": [],
+  "scanned": 3,
+  "title": "U.S. rail carload and intermodal volumes post annual gain, for week ending December 12 ..."
  },
  "https://maersk.com/insights/integrated-logistics/2026/12/14/us-inland-transportation-trends-2027": {
   "desc": "U.S. inland transportation in 2027 could bring tighter truck capacity, strong intermodal demand and different operating conditions across local markets. Predictive technology and flexible routing could help shippers respond to challenges earlier. Here are five developments to watch and what they could mean for your supply chain.",
@@ -858,6 +907,13 @@
   "scanned": 3,
   "title": "Megawide eyes P1.1-B Naga transport terminal | Manila Bulletin - newspaper - Magzter"
  },
+ "https://marineinsight.com/global-container-volumes-record-october": {
+  "desc": "Global container volumes hit a record 17.89 million TEU in October 2026, and annual growth could reach 5.5%, putting the year close to 200 million TEU.",
+  "first_seen": "2026-12-18T16:34:34Z",
+  "iana": [],
+  "scanned": 3,
+  "title": "Global Container Volumes Hit Record 17.89 Million TEU In October As 2026 Nears 200 Million TEU"
+ },
  "https://marineinsight.com/maersk-line-us-flag-fleet-larger-newer-vessels": {
   "desc": "Maersk Line Limited is reflagging vessels to the United States to modernise its fleet and expand capacity for US military, government and humanitarian cargo.",
   "first_seen": "2026-12-17T17:58:39Z",
@@ -893,6 +949,13 @@
   "scanned": 3,
   "title": "Schneider National, Inc. to report Fourth Quarter 2026 Earnings on January 28, 2027"
  },
+ "https://marketscreener.com/news/bernstein-adjusts-price-target-on-norfolk-southern-to-392-from-396-ce7850d2db8df125": {
+  "desc": "",
+  "first_seen": "2026-12-18T16:34:34Z",
+  "iana": [],
+  "scanned": 3,
+  "title": "Bernstein Adjusts Price Target on Norfolk Southern to $392 From $396"
+ },
  "https://masstransitmag.com/management/news/55425867/san-joaquin-rtd-octa-advance-updated-transit-plans": {
   "desc": "San Joaquin RTD revised its short-range transit plan while OCTA approves Directions 2050 long-range plan.",
   "first_seen": "2026-12-17T17:58:39Z",
@@ -913,6 +976,13 @@
   "iana": [],
   "scanned": 3,
   "title": "CIMIC Demonstrates Freight Engineering Strength At Intermodal Europe As A China Leading Intermodal Container Manufacturer"
+ },
+ "https://mexico-now.com/tren-maya-begins-cancun-fuel-pipeline": {
+  "desc": "The Tren Maya cargo terminal in Canc\u00fan will be connected to Canc\u00fan International Airport through a fuel pipeline,",
+  "first_seen": "2026-12-18T16:34:34Z",
+  "iana": [],
+  "scanned": 3,
+  "title": "Tren Maya Begins Canc\u00fan Fuel Pipeline - MEXICONOW"
  },
  "https://mexicobusiness.news/logistics/news/costco-mx6b-hub-cross-border-freight-week-logistics": {
   "desc": "Costco announces a MX$6 billion logistics hub in San Luis Potos\u00ed, operators expand US-Mexico border capacity, and intermodal rail gains ground.",
@@ -1081,6 +1151,13 @@
   "iana": [],
   "scanned": 3,
   "title": "Running on empty: Costs stalling Northern Nevada's trucking industry"
+ },
+ "https://neworleanscitybusiness.com/blog/2026/12/17/port-nola-st-claude-avenue-bridge-contract": {
+  "desc": "Port NOLA approved a $12.8 million contract with RNGD Construction to rehabilitate the St. Claude Avenue Bridge over approximately 21 months.",
+  "first_seen": "2026-12-18T16:34:34Z",
+  "iana": [],
+  "scanned": 3,
+  "title": "Port NOLA approves $12.8M St. Claude Avenue Bridge contract | New Orleans CityBusiness"
  },
  "https://news.google.com/rss/articles/CBMi-wFBVV95cUxQeFdXNGJfdi11NEp5eHlUc1dzbkRsWVF2aW9Zb3dNVG5weDJka0k2REZuWndCeUMtQzVqY28ybHBtRXQwY3VOc1puT29NS1U1cDByZk96WWk0UUZkQ2VQSFNzWWxtSnU5c3Z5ODZRMDNTTndwUFo5QmRUeTFVVmxsdFo3UFJydnNOUk1yLUpabXM2NjZPWGpMUlBuUVdkNHYxZ1lYTnczekhGNTNWTVdFYTdnV3pnQThZUWQ0eHhfNTBFVHpUSXdHSGlXZUNRYU5od1VrVC1kZDR3dDQ1XzNKc2NBM1Y2ZHhHUGN6MXRPU3E4TjJmdnQ1Nm9DUQ?oc=5": {
   "first_seen": "2026-12-17T17:58:39Z",
@@ -1381,6 +1458,10 @@
  "https://news.google.com/rss/articles/CBMibEFVX3lxTE5yWGczWjU0b2xleVhPRExYaU9Ha1M4RWp5dFJJZ1d4WDZOMnVyQXcxY2dHeUhKRFA1YWkzb2lXOFZqazI5SE5ub19DRXVZQUxNWUc3cjRNWXNzOHBHYUlyNlhKQUswbGwzVWkwUg?oc=5": {
   "first_seen": "2026-12-17T00:24:17Z",
   "title": "Maersk Line to modernize, add capacity to fleet shipping US military, humanitarian cargo"
+ },
+ "https://news.google.com/rss/articles/CBMibkFVX3lxTE1tOGR2T3Y2Q0R4MDFURTFwRUtnN0drN1UyWlNVLTMzMnpVZms3MHYzdWtUYVlVNVNQdVAyR2NrYkpsU2JPYnRlLVUwWi1welpPSzI2OWtVQWd5Wkk0R1lYdURFRUZTUmpCSzV0OWdR?oc=5": {
+  "first_seen": "2026-12-18T16:34:34Z",
+  "title": "Tren Maya Begins Canc\u00fan Fuel Pipeline"
  },
  "https://news.google.com/rss/articles/CBMibkFVX3lxTE4xVFhBNkpMR2lSM3hURFhJRzBTVFVhc2lJVzdSWVJoTlBwS0RpOUljVk45cC0yVWhzZi1ZcFhVMDYxUkZ1RjhjY3RZTEhqWldZekcxV0E2TUJYZGphRDZZSUMzVEFaUWY2dkdNOVJn?oc=5": {
   "first_seen": "2026-12-17T17:58:39Z",
@@ -1729,6 +1810,10 @@
  "https://news.google.com/rss/articles/CBMilAFBVV95cUxPNjJmN25sdXBIb0oyN3l1Sjl0aVBNNGczR1ZqamNhM09vWjZCVTEwWUdLWHkwc09JMlFIZFRmeG5RdWFCcDcteDdwcEtKczRzVlhXdFRRcjhtSmhlajlZZXVxeHFlLUpiOUNfYVhwZXlxNHU1WGVzdldkQ0VWQlROdDdmZ21XcGF0TzNhOFl3VG1TbVZD?oc=5": {
   "first_seen": "2026-12-10T01:43:21Z",
   "title": "GBRf picks Porterbrook and Greenbrier for new wagons"
+ },
+ "https://news.google.com/rss/articles/CBMilAFBVV95cUxQYnJEcDZNMGlLS3hScjF0Ti1nNkNtWmgyaVpRNUd1SFZsXzRVS3VteDFZUDYtWkVrUThrOV93RktDZk11SUx5X3dWazFxWThaeF9FZjNvYXA0VXlGVU5zRVNlaFRPcG1DeFZkLXRYcTZuSW1Zd2dHRlpVc1lzbUdFWlBvQi00ZFZfYThLZVVaQjI1aE8z?oc=5": {
+  "first_seen": "2026-12-18T16:34:34Z",
+  "title": "Farmers and Unions Fight US Transcontinental Rail Merger"
  },
  "https://news.google.com/rss/articles/CBMilAJBVV95cUxOTVRTaV9sTTVzaFpYNU80LTFMUmY1X2tRcXBySU1Cd29XNVdXRGJxek9rdmFSU1dJLWUxeTZ2Rm43Q2ZELTQ0R3FRVzFieVFHOHZPdzBOTzBYS2hDRTZYRFNLbDBJTmlaTjRRRTE4NGZONjl3LXo5R0d2aWlKREpxTzUzQ2V6aGRTUkFzQjZ6M1V4TU52WE4taDBCOTZDUFRUeWZsVV9Rc2xsWGRyd0VuNXZBZS1SOGtBNWMyQTl1ZDRpZkZDdlRmU2dRcldOSjZWTFVtblpJNXZSc2drRkRSdkhQd0czanNXMVpRLTJiU05DMnVKbXFqVXlPRXA3ZFJBVFpCelZoNVIyNGFyWllYQVpQUWs?oc=5": {
   "first_seen": "2026-12-16T17:26:14Z",
@@ -2162,6 +2247,10 @@
   "first_seen": "2026-12-18T05:40:40Z",
   "title": "Dave\u2019s \u2018Killer\u2019 Bread Pulled from Shelves"
  },
+ "https://news.google.com/rss/articles/CBMiswFBVV95cUxQUHloRGpMOG1YWFVpaDc0LW1RNUNhRmp1NFFyOXJpM0ZPOUVmM2VCYjduODNldHR5ZjJXV1N2LXQ3T05tbGMwQlNNaVVHejdmNVlQdEp5bl84Sy1aQlFUNC1tem9maU56eFRDTHFBQkY3bGotTFJnRWdma3A5QUo4TXdEWFFTeWVLQml3WUxubGJzVUJhd3ZGd09saFBMc2ZIMWFJZHMtSGZoS1o0MWo0Wlp2SQ?oc=5": {
+  "first_seen": "2026-12-18T16:34:34Z",
+  "title": "Rail News - Georgia Ports orders more cranes for Ocean Terminal. For Railroad Career Professionals"
+ },
  "https://news.google.com/rss/articles/CBMiswFBVV95cUxQbmxzRGx0Mkw2aUVQNWloUTB1a182QTFKVnBrMjlKZmZOdWNwT0lDMUtjOHlMMy1oME1wYnZETS1RLXE1UDZkWDFJUGtRVTY5MU9Ob0xibVR3TzcxVVhXd1JFQWp2bURSc2hXeUVWVUl2MG0xOFBJaEZ3MHpZcXplZmxLeGFWWF9rbXlSUEJlbkF3M2pQRnI3WmFVWTd2X0xmak0wOW5kUkNyYkxzTm9lR1B3TQ?oc=5": {
   "first_seen": "2026-12-15T12:06:46Z",
   "title": "Schneider Fast Track delivering 95% on time in first year"
@@ -2205,6 +2294,10 @@
  "https://news.google.com/rss/articles/CBMitgFBVV95cUxPXzNTVGx6RXpTZ2ZlMllpLTd5LVN5RURJS3BCZHpZRWJEOUpQZXpudVF5YTAwWFNHQmdNektWY2NEM2dFWXBWQVdmZVBDclM0Q0FLQWpSbUNPNW9UZE14UTM5eHB0Smd5eTJzeEFjYlI1bVVJbXA3MTBjZ05TS3YyOVhJSDFmMDBlTmxiTGdoOG5YNkxYejdkRWxkM0RVV1lhMDE3VENBUnJXVTBld2xpYWxyVkRFUQ?oc=5": {
   "first_seen": "2026-12-15T12:06:46Z",
   "title": "Berkshire Hathaway: BNSF Vs. Every Class I Railroad Using Buffett's Framework (BRK.A)"
+ },
+ "https://news.google.com/rss/articles/CBMitgFBVV95cUxQZm5DVmprTmdjTTcyLTYzam9VQ3BWV2h2UHVWd3lMLW9HVHJOSW1wNVBpaVg5ZHRkNHJUSDBMZmZKMXlWOXE4VEVUS2Zpajd2cUpOdTBWTXo5MWY4OUVwRFhXRkpPUW1sZ3dnZFg2cFRZYmNmQ2ZwR19ySmRXVVkzeGFBVjBwQjZNMXVPUGFRY24telN4YXNWR2RpQVN6cDh1WGE1dUVEcjFUZHlyVVM4cGpuWms1UQ?oc=5": {
+  "first_seen": "2026-12-18T16:34:34Z",
+  "title": "4 Gen Logistics adds 20 Volvo electric trucks at Port of Long Beach"
  },
  "https://news.google.com/rss/articles/CBMitwFBVV95cUxNSTZvYS1tUG1leVJsWXpOZGV4ZWx4czJCLXhYLXNPVWJQcFlYazNvZlNQdVM1SWVrZXZYWXduTkRqSGptSnlUWnB0QURNamhlbmFLUjExR3JnU0dRNm02ZUUwVXJCNGRuRWpRZFR0bmNVMjZIVGNTNDNHemUzb3F0dHF4RjcxaHdTVzl5RDVHSXVSbFR1MGZEczlhZGVvTWhlTWh2eFVCTjZfMlBaSS1JMG90ZGFRYWs?oc=5": {
   "first_seen": "2026-12-16T17:26:14Z",
@@ -2454,6 +2547,10 @@
   "first_seen": "2026-12-12T05:58:56Z",
   "title": "Intermodal demand brings container congestion at Southern California ports: Analysis"
  },
+ "https://news.google.com/rss/articles/CBMiygFBVV95cUxQZ1RmVmtXQVZFRk9oWHpTckxDaG9fZVlIN056Q1dZXzlobkRKbzh6ZjlkV0RsTTItQ3c5VWR6dU9XRHNIcXFjeUlNNjZaNUNsZ3oxZ1FhMngxeEZMcXZmdHdZVjZzOFBOS0sxRHNPYm9VQ0FxUVhIOWRvcVdqQmtqVTdScjA1X3ZxT2tQZWZiQUJNQXJSbTJYVURxRUo1eEoxelczS0toREFldEtpdi1CRmRKaWFlNmVwLWdPQ1FUa1BFeGZ4Z1dsRmp3?oc=5": {
+  "first_seen": "2026-12-18T16:34:34Z",
+  "title": "Thai AirAsia Launches New \u201cFly & Ride\u201d Link to Vientiane-Pakse, Laos from Feb 1, 2027"
+ },
  "https://news.google.com/rss/articles/CBMiygFBVV95cUxQbDJRdzRhMW55dVdmWFZVa3dsNXMxN0JKQzZ6QVo4OGV3MXZ2YXlaMDBPQ29NVDVHOUlkWWVyR2RSYWZWN0lwcVJ1a2k5cFc3VGx1bXR2YVA3bnM5WDNubXRmMFE5Y3NuaTBFNy10LU5raHpab3JWQnBRY1hTcTVuUlAwMHlHT2ROSk9XQ0tyNlljeW1sM29meWlHX3paSmNKX3hDU0RCNHowZ29ldGYxSlAwcXpsSk9kM2NZbFhnZDFyd0Q2TldGYzV3?oc=5": {
   "first_seen": "2026-12-08T22:37:09Z",
   "title": "EPA Exempts Trucking TRUs From Refrigerant Leak Rules, Saving $90M"
@@ -2543,6 +2640,13 @@
   "scanned": 3,
   "title": "BNSF, CSX ask STB to force release of UP agreement with TRRA - NewsBreak"
  },
+ "https://newswire.ca/news-releases/the-government-of-canada-invests-74-5-million-to-support-trade-diversification-and-unlock-private-sector-investments-829525391.html": {
+  "desc": "",
+  "first_seen": "2026-12-18T16:34:34Z",
+  "iana": [],
+  "scanned": 3,
+  "title": "The Government of Canada invests $74.5 million to support trade diversification and unlock ..."
+ },
  "https://npr.org/2026/12/18/nx-s1-6075986/farmers-unions-oppose-merger-of-union-pacific-and-norfolk-southern-rail-lines": {
   "desc": "A proposed merger of Union Pacific and Norfolk Southern rail lines could make shipping more efficient. However, a coalition of smaller railroads, farmers and others oppose the move.",
   "first_seen": "2026-12-18T13:05:37Z",
@@ -2556,6 +2660,13 @@
   "iana": [],
   "scanned": 3,
   "title": "Choosing a High Quality Shipping Container Supplier: Key - openPR.com"
+ },
+ "https://openpr.com/news/4719205/cimic-demonstrates-freight-engineering-strength-at-intermodal": {
+  "desc": "",
+  "first_seen": "2026-12-18T16:34:34Z",
+  "iana": [],
+  "scanned": 3,
+  "title": "CIMIC Demonstrates Freight Engineering Strength at Intermodal - openPR.com"
  },
  "https://openpr.com/news/4719208/custom-side-door-container-supplier-engineering-side-opening": {
   "desc": "Tianjin China December 17 2026 Logistics engineering centers on optimizing the boundary between stationary storage and dynamic transportation Selecting intermodal freight equipment requires rigorous analysis of physical constraints handling velocity and cargo geometry Intermodal units operate under standardized ISO 668 ...",
@@ -2634,6 +2745,13 @@
   "scanned": 3,
   "title": "Disputes arise in contract talks between CN, 2 labor unions - Progressive Railroading"
  },
+ "https://progressiverailroading.com/intermodal/news/Georgia-Ports-orders-more-cranes-for-Ocean-Terminal--78277": {
+  "desc": "Railroad industry news about: Georgia Ports Authority, ship-to-shore cranes, Konecranes, Griff Lynch, Ocean Terminal. From the editors of Progressive Railroading Magazine",
+  "first_seen": "2026-12-18T16:34:34Z",
+  "iana": [],
+  "scanned": 3,
+  "title": "Georgia Ports orders more cranes for Ocean Terminal - Progressive Railroading"
+ },
  "https://progressiverailroading.com/intermodal/news/Long-Beach-port-set-to-surge-past-10M-containers-in-2026--78266": {
   "desc": "Railroad industry news about: Port of Long Beach, POLB, TEUs, container movements, Long Beach port, container traffic, cargo. From the editors of Progressive Railroading Magazine",
   "first_seen": "2026-12-16T06:01:42Z",
@@ -2654,6 +2772,13 @@
   "iana": [],
   "scanned": 3,
   "title": "NS completes strategic infrastructure projects in Georgia - Progressive Railroading"
+ },
+ "https://progressiverailroading.com/people/news/PANYNJ-approves-annual-budget-appoints-new-CFO--78278": {
+  "desc": "Railroad industry news about: PANYNJ, Port Authority of New York and New Jersey, capital plan, operating budget, capital budget, 2027, CFO, chief financial officer, people news. From the editors of Progressive Railroading Magazine",
+  "first_seen": "2026-12-18T16:34:34Z",
+  "iana": [],
+  "scanned": 3,
+  "title": "PANYNJ approves annual budget, appoints new CFO - Progressive Railroading"
  },
  "https://progressiverailroading.com/people/news/People-news-from-Loram-AITX-DART-and-STV--78264": {
   "desc": "Railroad industry news about: Loram, AITX, DART, STV, Dallas Area Rapid Transit, people news, appointments, leadership appointments, executive leadership. From the editors of Progressive Railroading Magazine",
@@ -2759,6 +2884,13 @@
   "iana": [],
   "scanned": 3,
   "title": "Scottish Budget leaves rail freight out in the cold"
+ },
+ "https://railfreight.com/policy/2026/12/18/burnhams-ten-year-plan-offers-rail-freight-little-hope": {
+  "desc": "",
+  "first_seen": "2026-12-18T16:34:34Z",
+  "iana": [],
+  "scanned": 3,
+  "title": "Burnham's Ten Year Plan offers rail freight little hope | RailFreight.com"
  },
  "https://railfreight.com/railfreight/2026/12/10/restructuring-is-coming-for-rheincargos-rail-freight-business": {
   "desc": "",
@@ -2963,6 +3095,13 @@
   "scanned": 3,
   "title": "'Number Eight' Takes the Throttle - Railway Age"
  },
+ "https://railwayage.com/news/panynj-adopts-10-3b-2027-budget-names-new-cfo": {
+  "desc": "",
+  "first_seen": "2026-12-18T16:34:34Z",
+  "iana": [],
+  "scanned": 3,
+  "title": "PANYNJ Adopts $10.3B 2027 Budget, Names New CFO - Railway Age"
+ },
  "https://railwayage.com/news/people-news-wmata-nitl-aitx-dart-sound-transit-nita-ttsg": {
   "desc": "",
   "first_seen": "2026-12-15T12:06:46Z",
@@ -2998,6 +3137,13 @@
   "scanned": 3,
   "title": "Note to the 'Blue Wave': Safest Mode the Wrong Target - Railway Age"
  },
+ "https://railwaygazette.com/business/2026/12/18/railway-supply-industry-news-round-up-37": {
+  "desc": "",
+  "first_seen": "2026-12-18T16:34:34Z",
+  "iana": [],
+  "scanned": 3,
+  "title": "Railway supply industry news round-up"
+ },
  "https://railwaygazette.com/news/freight": {
   "desc": "Rail freight news Global rail freight news from Railway Gazette International. For in-depth coverage of the European rail freight market, read Railfreight.com.",
   "first_seen": "2026-12-18T13:05:37Z",
@@ -3032,6 +3178,13 @@
   "iana": [],
   "scanned": 3,
   "title": "Logistics Property Company closes 431000-square-foot industrial lease in Oak Forest"
+ },
+ "https://repubblica.it/en/europe/native/2026/12/17/news/construction_s_footprint_is_under_growing_scrutiny-425803542": {
+  "desc": "Lower-emission materials, renovation and cleaner freight are reshaping industrial investment as manufacturers look for ways to cut carbon and make better use of resources across their supply chains",
+  "first_seen": "2026-12-18T16:34:34Z",
+  "iana": [],
+  "scanned": 3,
+  "title": "Construction's footprint is under growing scrutiny - la Repubblica Europe"
  },
  "https://richmondbizsense.com/2026/12/17/the-docket-local-court-roundup-for-12-17-26": {
   "desc": "A woman accused of shoplifting says the security guard told her he could \u201ctake care of it,\u201d and sexually assaulted her repeatedly in his car. (BizSense Pro required)",
@@ -3081,6 +3234,13 @@
   "iana": [],
   "scanned": 3,
   "title": "Clean Transit Enterprise Approves $5M for RTD N Line Extension Engineering, Design"
+ },
+ "https://rutlandherald.com/news/business/schneider-national-inc-to-report-fourth-quarter-2026-earnings-on-january-28-2027/article_0bdfbfbb-2e76-5a1c-b6f4-aca524dcbf83.html": {
+  "desc": "GREEN BAY, Wis.--(BUSINESS WIRE)--Dec 17, 2026--",
+  "first_seen": "2026-12-18T16:34:34Z",
+  "iana": [],
+  "scanned": 3,
+  "title": "Schneider National, Inc. to report Fourth Quarter 2026 Earnings on January 28, 2027"
  },
  "https://safety4sea.com/intermodal-el-nino-clouds-panama-canal-shipping-outlook-for-2027": {
   "desc": "The World Meteorological Organization identified the current El Ni\u00f1o as the strongest since modern records began in 1950, with conditions almost certain to persist throughout Q1 2027, Intermodal highlighted.",
@@ -3152,6 +3312,13 @@
   "scanned": 3,
   "title": "More work for for veteran ferry Barfleur - Ships Monthly"
  },
+ "https://simplywall.st/stocks/us/transportation/nasdaq-csx/csx/news/csx-csx-following-its-2026-revenue-outlook-raise-looks-fully": {
+  "desc": "CSX (CSX) moved back into focus after management raised its 2026 revenue forecast, prompting investors to reassess how fuel surcharges, freight trends, and cost controls might shape the railroad\u2019s earnings profile. Over the past year CSX has rewarded long term holders, with a 1 year total shareholder return of 30.46%, yet the recent 30 day share price return of down 7.70% and 7 day share price return of down 2.10% suggest momentum has cooled as investors digest the upgraded 2026 revenue...",
+  "first_seen": "2026-12-18T16:34:34Z",
+  "iana": [],
+  "scanned": 3,
+  "title": "CSX (CSX) Following Its 2026 Revenue Outlook Raise Looks Fully Valued - Simply Wall St"
+ },
  "https://smart-union.org/when-did-railroad-safety-stop-being-fras-priority": {
   "desc": "It's becoming a pattern that's difficult to ignore: the Federal Railroad Administration (FRA) seems to no longer prioritize safety to the extent that it once did. Read more from Deputy National Safety & Legislative Director Don Roach.",
   "first_seen": "2026-12-15T12:06:46Z",
@@ -3165,6 +3332,13 @@
   "iana": [],
   "scanned": 3,
   "title": "Who Needs School Bus Safety at Railroad Crossings Anyway? - Smart-Union.org"
+ },
+ "https://streamlinefeed.co.ke/news/farmers-and-unions-fight-us-transcontinental-rail-merger": {
+  "desc": "Farmers, rail unions, and smaller carriers oppose the Union Pacific and Norfolk Southern merger as federal regulators advance review of 54 condition bids.",
+  "first_seen": "2026-12-18T16:34:34Z",
+  "iana": [],
+  "scanned": 3,
+  "title": "Farmers and Unions Fight US Transcontinental Rail Merger"
  },
  "https://streetinsider.com/Press+Releases/Mark-It+Express+Names+Scott+Finlayson+Chief+Operating+Officer/27482380.html": {
   "desc": "",
@@ -3423,6 +3597,13 @@
   "iana": [],
   "scanned": 3,
   "title": "ATA Joins Wreaths Across America Journey to Arlington National Cemetery"
+ },
+ "https://truckingdive.com/news/3-trucking-business-file-year-end-bankruptcies-in-california-illinois-and/877370": {
+  "desc": "",
+  "first_seen": "2026-12-18T16:34:34Z",
+  "iana": [],
+  "scanned": 3,
+  "title": "3 trucking businesses file year-end bankruptcies in California, Illinois and Pennsylvania"
  },
  "https://truckingdive.com/news/judges-side-with-california-over-funding-non-domiciled-cdl-dispute/877213": {
   "desc": "",
