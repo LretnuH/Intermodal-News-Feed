@@ -19,6 +19,7 @@ Date: Monday, December 7, 2026
    Source: <publication> · Published <date>
    Link: <url>
    Also covered by: <publication> (<url>); ...      (optional)
+   Topics: <reader-interest topics the story matched>  (optional)
    Feed summary: <text from the feed, or "(none in the feed)">
    Note: <picker's instruction>                       (optional)
 ```

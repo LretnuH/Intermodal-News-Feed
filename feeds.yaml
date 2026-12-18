@@ -76,6 +76,59 @@ highlight_keywords:
   - cn
   - tariff
 
+# Reader-interest topics, built from Real Magnet link-label clicks on past
+# issues (Dec 2026; see "Link label topic scoring.xlsx"). Each story is labeled
+# with every topic it matches, the review page can filter by topic, and stories
+# with higher total weight sort first within "New today" and "Earlier".
+# Matching works like highlight_keywords: whole word, optional s/es plural,
+# checked in the headline and summary. Raise a weight to push a topic up.
+# modifier: true adds its weight only to a story that already matches a real
+# topic, and isn't offered as a filter.
+topics:
+  - name: Canada & Mexico cross-border
+    weight: 5
+    keywords: [cross-border, canada, mexico, laredo, border crossing, canadian rail, mexican rail]
+  - name: Trade policy & tariffs
+    weight: 4
+    keywords: [tariff, trade deal, trade war, usmca, section 301, de minimis, nearshoring, reshoring, customs]
+  - name: Class I & short line railroads
+    weight: 3
+    keywords: [union pacific, bnsf, norfolk southern, csx, cpkc, canadian pacific, canadian national, class i, railroad, short line, shortline, rail merger, stb, surface transportation board]
+  - name: Freight demand & economic indicators
+    weight: 3
+    keywords: [intermodal volume, freight volume, rail traffic, carloads, imports, exports, inventories, inventory-to-sales, manufacturing, pmi, retail sales, peak season, freight recession, cass freight index]
+  - name: Regional
+    weight: 1
+    modifier: true
+    keywords: [southern california, southeast, chicago, midwest, california, east coast, pacific northwest, memphis]
+  - name: Intermodal providers, 3PLs & corporate strategy
+    weight: 3
+    keywords: [j.b. hunt, jb hunt, hub group, knight-swift, c.h. robinson, 3pl, acquisition, merger, earnings, amazon, e-commerce, warehouse, intermodal marketing company]
+  - name: Sustainability, emissions & energy
+    weight: 2
+    keywords: [sustainability, emissions, decarbonization, zero-emission, electric truck, electrification, carb, hydrogen, diesel price, renewable diesel, battery-electric, tesla semi]
+  - name: Ports & marine terminals
+    weight: 2
+    keywords: [port, marine terminal, container terminal, port authority, port of los angeles, port of long beach, port of new york, port of baltimore, panama canal, red sea, suez, port congestion, teu]
+  - name: Labor & workforce
+    weight: 2
+    keywords: [labor agreement, union contract, strike, ila, ilwu, teamsters, smart-td, collective bargaining, ab5, misclassification, workforce, pro act]
+  - name: Trucking, drayage & chassis
+    weight: 2
+    keywords: [drayage, chassis, motor carrier, trucking, truckload, fmcsa, truck parking, broker liability, freight broker, detention, demurrage, transload, appointment system]
+  - name: Technology, automation & AI
+    weight: 1
+    keywords: [autonomous, automation, artificial intelligence, ai, self-driving, technology, digital, visibility platform, tracking, innovation]
+  - name: Ocean carriers & shipping
+    weight: 1
+    keywords: [maersk, msc, hapag-lloyd, cma cgm, ocean carrier, shipping line, vessel, shipbuilding, alliance, transpacific, blank sailing, container rates]
+  - name: Security, risk & disruptions
+    weight: 1
+    keywords: [cargo theft, fraud, double brokering, cyberattack, disruption, hurricane, flooding, derailment, embargo, outage]
+  - name: Infrastructure, regulation & Congress
+    weight: 1
+    keywords: [infrastructure, grant, congress, senate, hearing, regulation, fmc, federal maritime commission, dot, legislation]
+
 sources:
   # Dedicated intermodal feeds: low volume, high relevance, so no keyword filter.
   - name: FreightWaves – Intermodal

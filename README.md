@@ -67,6 +67,14 @@ Edit `feeds.yaml` on GitHub (open it and click the pencil icon). You can:
 - pause a source with `active: false`,
 - give a broad source a `require_any` list, so only stories mentioning those words come through,
 - change `exclude_keywords` and `highlight_keywords` for every source.
+- tune the reader-interest `topics`: each has a weight and a keyword list.
+
+**Topics** come from Real Magnet link-label clicks on past issues (December
+2026). Every story is labeled with the topics it matches, and higher-weight
+topics (Canada & Mexico cross-border, then trade policy, then Class I railroads,
+freight demand and intermodal providers) sort first within each section. On the
+review page, pick a topic from **All topics**, or click a topic label on any
+story, to see only that topic. **No topic** shows the stories that matched none.
 
 **Google News searches** supply most of the daily volume and need no login.
 Copy one of the `news.google.com/rss/search?q=...` entries in `feeds.yaml` and

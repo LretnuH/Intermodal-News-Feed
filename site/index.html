@@ -46,6 +46,8 @@
   .meta .src { color: var(--navy); font-weight: 600; }
   .tags { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 5px; }
   .tag { font-size: 11.5px; padding: 1px 8px; border-radius: 999px; background: #eef1f4; color: #4a4d50; }
+  .tag.topic { background: #e6eef9; color: var(--navy); font-weight: 600; cursor: pointer; border: 0; font-family: inherit; }
+  .tag.topic:hover { text-decoration: underline; }
   .tag.multi { background: #e3f2e5; color: #20652b; font-weight: 600; }
   .summary { margin: 7px 0 0; color: var(--body); }
   .summary.none { color: var(--muted); font-style: italic; }
@@ -89,6 +91,7 @@
 <main class="wrap">
   <div class="toolbar">
     <input id="search" type="search" placeholder="Search headlines and summaries" aria-label="Search stories">
+    <select id="topic" aria-label="Filter by topic"><option value="">All topics</option></select>
     <select id="source" aria-label="Filter by source"><option value="">All sources</option></select>
     <span class="count" id="count"></span>
   </div>
@@ -164,7 +167,9 @@
       save(); render();
     });
 
-    const tags = s.tags.map(t => el('span', { class: 'tag', text: t }));
+    const topicTags = (s.topics || []).map(t => el('button', { type: 'button', class: 'tag topic', text: t, title: 'Show only ' + t,
+      onclick: () => { $('topic').value = t; render(); } }));
+    const tags = [...topicTags, ...s.tags.map(t => el('span', { class: 'tag', text: t }))];
     (s.iana || []).slice().reverse().forEach(m => tags.unshift(el('span', { class: 'tag iana', text: m === 'IANA' ? 'Mentions IANA' : m })));
     if (s.also.length) tags.unshift(el('span', { class: 'tag multi', text: `${s.also.length + 1} outlets` }));
 
@@ -193,8 +198,10 @@
   function render() {
     const q = $('search').value.trim().toLowerCase();
     const src = $('source').value;
+    const topic = $('topic').value;
     const match = s => (!src || s.source === src || s.also.some(a => a.source === src)) &&
-      (!q || (s.title + ' ' + s.summary + ' ' + s.tags.join(' ')).toLowerCase().includes(q));
+      (!topic || (topic === '(none)' ? !(s.topics || []).length : (s.topics || []).includes(topic))) &&
+      (!q || (s.title + ' ' + s.summary + ' ' + s.tags.join(' ') + ' ' + (s.topics || []).join(' ')).toLowerCase().includes(q));
     const shown = data.stories.filter(match);
     const isIana = s => (s.iana || []).length > 0;
     const iana = shown.filter(isIana).sort((a, b) => (b.published || b.first_seen).localeCompare(a.published || a.first_seen));
@@ -202,11 +209,11 @@
     const earlier = shown.filter(s => !isIana(s) && s.batch !== 'today');
 
     $('iana').replaceChildren(...(iana.length ? iana.map(card)
-      : [el('div', { class: 'empty', text: q || src ? 'No IANA stories match your search.' : 'No stories mention IANA or its staff right now.' })]));
+      : [el('div', { class: 'empty', text: q || src || topic ? 'No IANA stories match your search.' : 'No stories mention IANA or its staff right now.' })]));
     $('iana-h').textContent = `IANA in the news (${iana.length})`;
 
     $('today').replaceChildren(...(today.length ? today.map(card)
-      : [el('div', { class: 'empty', text: q || src ? 'No new stories match your search.'
+      : [el('div', { class: 'empty', text: q || src || topic ? 'No new stories match your search.'
           : 'No new stories yet today. If the morning run hasn’t happened, open the repository’s Actions tab, choose “Collect stories” and click “Run workflow.”' })]));
     $('earlier').replaceChildren(...earlier.map(card));
     $('today-h').textContent = data.new_since ? `New since ${data.new_since} (${today.length})` : `New today (${today.length})`;
@@ -231,6 +238,7 @@
       lines.push(`   Link: ${s.link}`);
       if (s.also.length) lines.push(`   Also covered by: ${s.also.map(a => `${a.source.replace(/ – .*/, '')} (${a.link})`).join('; ')}`);
       if ((s.iana || []).length) lines.push(`   IANA mention: ${s.iana.join(', ')}`);
+      if ((s.topics || []).length) lines.push(`   Topics: ${s.topics.join(', ')}`);
       lines.push(`   Feed summary: ${s.summary || '(none in the feed)'}`);
       const note = (state.picks[s.id].note || '').trim();
       if (note) lines.push(`   Note: ${note}`);
@@ -262,6 +270,7 @@
   });
   $('search').addEventListener('input', render);
   $('source').addEventListener('change', render);
+  $('topic').addEventListener('change', render);
 
   fetch('candidates.json', { cache: 'no-store' })
     .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
@@ -279,6 +288,12 @@
         : '');
       const sources = [...new Set(d.stories.flatMap(s => [s.source, ...s.also.map(a => a.source)]))].sort();
       sources.forEach(s => $('source').append(el('option', { value: s, text: s })));
+      // Topics in feeds.yaml order of weight, with how many stories each has.
+      const count = t => d.stories.filter(s => (s.topics || []).includes(t)).length;
+      (d.topics || []).forEach(t => $('topic').append(el('option', { value: t.name, text: `${t.name} (${count(t.name)})` })));
+      const none = d.stories.filter(s => !(s.topics || []).length).length;
+      if (d.topics && d.topics.length) $('topic').append(el('option', { value: '(none)', text: `No topic (${none})` }));
+      if (!(d.topics || []).length) $('topic').style.display = 'none';
       render();
     })
     .catch(err => {

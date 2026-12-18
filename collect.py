@@ -117,6 +117,40 @@ def matched_words(words: list[str], text: str) -> list[str]:
     return found
 
 
+def load_topics(config: dict) -> list[dict]:
+    """Topics from feeds.yaml, highest weight first. A topic marked
+    modifier: true (e.g. a region) only adds to the score of a story that
+    already matches a real topic, and isn't offered as a filter."""
+    topics = []
+    for t in config.get("topics") or []:
+        words = [w.strip().lower() for w in t.get("keywords") or [] if w and w.strip()]
+        if t.get("name") and words:
+            topics.append(
+                {
+                    "name": t["name"],
+                    "weight": float(t.get("weight", 1)),
+                    "modifier": bool(t.get("modifier", False)),
+                    "pattern": keyword_pattern(words),
+                }
+            )
+    return sorted(topics, key=lambda t: -t["weight"])
+
+
+def topic_hits(topics: list[dict], text: str) -> tuple[list[str], float]:
+    """(names of the topics the text matches, sum of their weights)."""
+    names, score, modifiers = [], 0.0, 0.0
+    for t in topics:
+        if t["pattern"].search(text):
+            if t["modifier"]:
+                modifiers += t["weight"]
+            else:
+                names.append(t["name"])
+                score += t["weight"]
+    if names:
+        score += modifiers
+    return names, score
+
+
 def title_tokens(title: str) -> set[str]:
     words = re.findall(r"[a-z0-9]+", title.lower())
     return {w for w in words if w not in STOPWORDS and len(w) > 2}
@@ -355,6 +389,7 @@ def run(now: datetime, fixtures: Path | None) -> dict:
     summary_chars = settings.get("summary_chars", 320)
     exclude = keyword_pattern(config.get("exclude_keywords", []))
     highlight_words = config.get("highlight_keywords", [])
+    topics = load_topics(config)
     exclude_domains = {d.lower().removeprefix("www.") for d in config.get("exclude_domains", [])}
 
     data_dir = ROOT / "data"
@@ -450,6 +485,7 @@ def run(now: datetime, fixtures: Path | None) -> dict:
     for s in stories:
         s["summary"] = truncate(s["summary"], summary_chars)
         s["tags"] = matched_words(highlight_words, f"{s['title']} {s['summary']}")
+        s["topics"], s["topic_score"] = topic_hits(topics, f"{s['title']} {s['summary']}")
 
     # ----- which stories count as "today" ------------------------------------
     # "New today" = first seen after the picking time (10 a.m. ET by default)
@@ -485,6 +521,7 @@ def run(now: datetime, fixtures: Path | None) -> dict:
             if s["source"] != home["source"] and all(a["source"] != s["source"] for a in home["also"]):
                 home["also"].append({"source": s["source"], "link": s["link"], "title": s["title"]})
             home["tags"] = sorted(set(home["tags"]) | set(s["tags"]))
+            home["_text"] += f" {s['title']} {s['summary']}"
             home["iana"] = list(dict.fromkeys(home["iana"] + s["iana"]))
             if s["batch"] == "today":
                 home["batch"] = "today"
@@ -492,15 +529,18 @@ def run(now: datetime, fixtures: Path | None) -> dict:
                 home["summary"] = s["summary"]
             home["_tokens"] |= tokens
         else:
-            groups.append({**s, "also": [], "_tokens": set(tokens)})
+            groups.append({**s, "also": [], "_tokens": set(tokens), "_text": f"{s['title']} {s['summary']}"})
 
     for g in groups:
         g.pop("_tokens")
+        # Every outlet's headline counts toward the group's topics.
+        g["topics"], g["topic_score"] = topic_hits(topics, g.pop("_text"))
         g.pop("key", None)
     groups.sort(
         key=lambda g: (
             g["batch"] == "today",
             bool(g["summary"]),  # stories with a summary first
+            g["topic_score"],  # then by the reader-interest weights in feeds.yaml
             len(g["also"]),
             len(g["tags"]),
             g["published"] or g["first_seen"],
@@ -528,6 +568,7 @@ def run(now: datetime, fixtures: Path | None) -> dict:
         "date_key": today_et.isoformat(),
         "new_since": cutoff.strftime("%A %-I a.m.") if pick_hour < 12 else cutoff.strftime("%A %-I p.m."),
         "feeds": feed_status,
+        "topics": [{"name": t["name"], "weight": t["weight"]} for t in topics if not t["modifier"]],
         "stories": groups,
     }
     site_dir = ROOT / "site"
