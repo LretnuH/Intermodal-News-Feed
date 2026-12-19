@@ -194,5 +194,12 @@
   "today": 82,
   "feeds_ok": 20,
   "feeds_total": 20
+ },
+ {
+  "at": "2026-12-19T00:44:25Z",
+  "stories": 91,
+  "today": 79,
+  "feeds_ok": 20,
+  "feeds_total": 20
  }
 ]
