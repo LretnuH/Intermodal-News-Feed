@@ -625,6 +625,13 @@
   "scanned": 3,
   "title": "CMC adds reefer repair services at Dallas depot and expands Port Houston yard to 40 acres"
  },
+ "https://container-mag.com/update/efe-trenes-de-chile-launches-bioboneuqun-intermodal-freight-pilot-to-argentina": {
+  "desc": "",
+  "first_seen": "2026-12-30T23:49:44Z",
+  "iana": [],
+  "scanned": 3,
+  "title": "EFE Trenes de Chile launches Biob\u00edo\u2013Neuqu\u00e9n intermodal freight pilot to Argentina"
+ },
  "https://container-mag.com/update/imo-approves-revised-ctu-code-first-update-since-2014": {
   "desc": "",
   "first_seen": "2026-12-18T16:34:34Z",
@@ -1341,6 +1348,15 @@
   ],
   "scanned": 3,
   "title": "Weekly rail intermodal volume up 7% as steel, vehicles lead carload growth - FreightWaves"
+ },
+ "https://freightwaves.com/news/weekly-rail-traffic-climbs-6-1-led-by-intermodal-and-metals": {
+  "desc": "U.S. rail traffic rose 6.1% year over year in the latest week, driven by double-digit intermodal gains.",
+  "first_seen": "2026-12-30T23:49:44Z",
+  "iana": [
+   "IANA"
+  ],
+  "scanned": 3,
+  "title": "Weekly rail traffic climbs 6.1%, led by intermodal and metals - FreightWaves"
  },
  "https://freightwaves.com/news/weekly-us-rail-traffic-jumps-11-3-as-coal-and-metals-surge": {
   "desc": "U.S. railroads posted an 11.3% year-over-year gain in total traffic with nine of 10 carload categories higher.",
@@ -2155,6 +2171,13 @@
   "scanned": 3,
   "title": "Speakers set for MARS winter meeting"
  },
+ "https://msn.com/en-us/money/mergers-and-acquisitions/former-missouri-ag-andrew-bailey-rails-against-union-pacific-merger/ar-AA2kzHQe": {
+  "desc": "",
+  "first_seen": "2026-12-30T23:49:44Z",
+  "iana": [],
+  "scanned": 3,
+  "title": "Former Missouri AG Andrew Bailey rails against Union Pacific merger"
+ },
  "https://msn.com/en-us/money/mergers-and-acquisitions/regulators-order-review-of-statements-supporting-union-pacific-norfolk-southern-merger/ar-AA2jnwof": {
   "desc": "",
   "first_seen": "2026-12-14T14:36:10Z",
@@ -2768,6 +2791,10 @@
   "first_seen": "2026-12-22T10:32:37Z",
   "title": "CATL Batteries Shipped to Germany in Full Standard-Container Trainloads for the First Time"
  },
+ "https://news.google.com/rss/articles/CBMiO0FVX3lxTE82c1ZaMGhzT2JrT2xZLVFuTlpobGRsQ0RuQjhzelg0di1sbFYyeXBla1B4LWtSSkt2S3pJ?oc=5": {
+  "first_seen": "2026-12-30T23:49:44Z",
+  "title": "Union Pacific train derailment shuts Houston highway"
+ },
  "https://news.google.com/rss/articles/CBMiTEFVX3lxTE1ERFo3ZW9Xbl9wZVQxUkFjc0pGZjBXazYwTUxiWXFBejRBVUtEQTZjQlNKNU12V1hmRklzektWeENnT1dFbGxmM0t1Yng?oc=5": {
   "first_seen": "2026-12-23T10:32:02Z",
   "title": "Michael M. Mullen - Co-founder and Former CEO, CenterPoint Properties"
@@ -2995,6 +3022,10 @@
  "https://news.google.com/rss/articles/CBMie0FVX3lxTE1PMHk5VkphdGNnUGlzOWo2Y09vN3hWMndhYXNjdHJ2dmVvUTNvdlhZVXdpUWR4a09nUlNrSkR2YVRQR1MwSWN4NEpGSWJLWE5FeHlMR2lET05aN0dmcWx5bzBvX1UzZ1dwMDV3bkRTVlZvQ2VCejI5c2l6NA?oc=5": {
   "first_seen": "2026-12-30T20:14:49Z",
   "title": "Freight report: What can truckers expect in 2027?"
+ },
+ "https://news.google.com/rss/articles/CBMie0FVX3lxTE1TTUg0ZmlsX1JUWjFaUUsxcGtWdThhRVJVY2RiOS16RHE0LTJ2RHlDWjZKYW5ZbDdWanhHRHJwekxHQnZWMDlHckloUkpfR0VUU1pDX1hJaG9ETUdUa3lXUkVDRjFwa21IZnRCZGR0ZmduVEZIV0dfcmtOWQ?oc=5": {
+  "first_seen": "2026-12-30T23:49:44Z",
+  "title": "Norfolk Southern moves some overseas cargo to Sharonville"
  },
  "https://news.google.com/rss/articles/CBMie0FVX3lxTFAzVFJtdUV2LXdVc0g3Y1BybE1pbEsya1pLaFFJR01talp6TTZmb3Bhdm9fLVlqS1Q1NHZ1c2xrREM4Wk5RdFhrRjkxRUJoNjBUaklWNXl3Q3dZeThYbHlhZnZTak1wd0VVeGR2TnU5TW9DcDA5ak1ianlMZ9IBbEFVX3lxTE5TaFAtZHR3dndOYnljMENXS2pCa1dHS0xYZnFOdTBLOTZ2ZVZTUFhXbWV1TFdvQVJlZm1JS3YxRlY4d1FINFZtcTd5clc5dVcwYnROckVfX1pqV0w2MnZEeHIxcFJkdHdhYkktSw?oc=5": {
   "first_seen": "2026-12-21T05:56:57Z",
@@ -3432,6 +3463,10 @@
   "first_seen": "2026-12-10T19:06:48Z",
   "title": "Intermodal: El Ni\u00f1o clouds Panama Canal shipping outlook for 2027"
  },
+ "https://news.google.com/rss/articles/CBMikgFBVV95cUxNRlViWDZFeUF3bHpUYXg1SHRKQ1h0dmtPSkNkNXBCelRzVE91SU9JelBFa2ppTEtZYkxsMU83d25qdFM2MDVIM19pTERPVURCbmNPZTN2ekNUQ3d4SVpTVEJDVWFaSGZzWUNKMUk0aS05QUZFQTQ1TDdHUUVlQnlUaS1sVnBfc1RnbXJYcExENGM5dw?oc=5": {
+  "first_seen": "2026-12-30T23:49:44Z",
+  "title": "Intermodal lifts weekly U.S. rail traffic 6.1% year on year"
+ },
  "https://news.google.com/rss/articles/CBMikgFBVV95cUxNX2pqa2JQNExGbXh3NldKdG42UVZfVTZtcGRMcm13ZFFtc1hjYVZJbXNsUHJPQl8wRXo3VHdIdTFoTmtsRVpqYW4wQk5SaTI4R3Boa3pHS25MU29sZ3RrRVd5M2p0SjFlTERLTVRSQ29YTXJFd0NQbjJya0Z4OTM3S1JITXNtdmlRNUNQZ2NzLUhQQQ?oc=5": {
   "first_seen": "2026-12-08T22:37:09Z",
   "title": "Sespe Creek Bridge Returns to Service"
@@ -3620,6 +3655,10 @@
   "first_seen": "2026-12-07T15:53:40Z",
   "title": "GB Railfreight signs deal for new intermodal wagons"
  },
+ "https://news.google.com/rss/articles/CBMimAFBVV95cUxNandyUFVrYVk2SlBjc1hYazVuZkw2Z05Qc2lSTUhudmZ4RVFkXzNsRUVKalMxQ0RqLVhTRklWN25pN2lLZWNuV1kwQVNmYVNtc1dwUnphYVJvdG54bXl1NWQ3NS11dG4yMEdwSGhJQVBPWnc3VmlVMldDSmNmN2o1S3Z1NEFrSlRkR2J2RW0tVjV5OVNqdi1zUA?oc=5": {
+  "first_seen": "2026-12-30T23:49:44Z",
+  "title": "Intermodal boom continues to lift weekly U.S. rail traffic"
+ },
  "https://news.google.com/rss/articles/CBMimAFBVV95cUxON2dPejIzSDk5VzJEN0tLX1puU0NVcXkxZ3NFeU9wVUppRlVLMXlsanYzb3VsU2hHNkQ1ZkZsSi1zQ3lEWmdpWE9uY1VlNmFBMXp6MXlZa3p4UWRaaWNJZk51bnJMNHJZM1lnSEdYYy1jaFRmdE1MSk0wemJrVzI2ZWZ3ZFVpR1VObUIyMF9weUlTNjNkbEdweQ?oc=5": {
   "first_seen": "2026-12-28T20:12:59Z",
   "title": "Analysis: Penn Station New York Transformation"
@@ -3731,6 +3770,10 @@
  "https://news.google.com/rss/articles/CBMimwFBVV95cUxPV2hOakNFbWFDZjRGWmJMRTRrUFFiVUphNXZfaW11RTVDaEoySm9kNjdXNFhaMGN2aS14bzB2REVUNy0xc3lrd3FSMk43S3ZLM1hfOElHR3BXRUFwV0ZzWll0M2hxQm9YQjhhRnRjanJEY29zWGJzYl9CcW5yczlmQmVuUk53cVpfZVUxR1JCa2txNGNfa09jTF9Scw?oc=5": {
   "first_seen": "2026-12-07T15:53:40Z",
   "title": "European rail freight demands action, not targets"
+ },
+ "https://news.google.com/rss/articles/CBMimwFBVV95cUxPb2ZrbXhfMk9qRlRrWVZMdDhuU2RPNDBMZ1dIblZPVmVESmZ6MjlERjVUTHJnNEFqd1F4M0NkYXY0Q09oZWtYR1NLd2k5MUJGSTFlY3pwdktXX3VKQy1pRGtXTkZBanl1b0owcTdHUjBLdktoZFpKNFA5bkd1NHBWNFU5Y0JZRXRGN09QV2dPYnBFOGRMNmQtLTJOVQ?oc=5": {
+  "first_seen": "2026-12-30T23:49:44Z",
+  "title": "Death investigation underway after person pronounced dead at Milwaukee Intermodal Station on Christmas"
  },
  "https://news.google.com/rss/articles/CBMimwFBVV95cUxQNmpBbWdnSXpHS3FSOEVIaEdkNEFyTTBIc3AtOFN2YWIzTEZOYzhxTDNEZ0N2NjFDcEhsM3ZhUmxxV25WUjYteTY2LWRUT1gyVG9iUHZwWFpmQTlZUG1xVDVpUzJNWG0xakZVQjM1eGZjck56VVhxekItZGd3Q01yd2plLVRFN1ZxaWw2ejhxbGZUNmY5TjNpS20yaw?oc=5": {
   "first_seen": "2026-12-12T05:58:56Z",
@@ -4764,6 +4807,10 @@
   "first_seen": "2026-12-25T10:52:36Z",
   "title": "Norfolk Southern to roll out new intermodal services in January"
  },
+ "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOb3FQdnBIbzc5N1dEUkx4Q18xSkVKUnZJRjJRLU54c2ItOTU4WjdnRDBmMnFiVFRhem52ZXUxVmlqbGxKWU1FSzBwOWo0a05nanctd3lqamZFXzgwZF9WTmpwTlhRbmwtQ0N2VHNPdHQxdF9FQWlpblgwR0k2SW9QZHVFcVlmUzZudENCQTdpalhTanViVTNYUFh4WlR2QTQyYlh6TTBJaEtvQzZyLWVZU0o3cWhtN2ZFWTFEeGJiZFkyUEE?oc=5": {
+  "first_seen": "2026-12-30T23:49:44Z",
+  "title": "TrainsPRO Podcast: UP-NS merger\u2019s impact on the future of intermodal and autonomy"
+ },
  "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPSURvd0lUb1BCMk1sTV9mMlYzOWhZMEpTWGhOTTE5WWw0N2tGU0V3eTBBdUtheXZGVWdxX3A1N0ZwXzJFQUVBXzZldGdOel9ZY0Exanc0MkZIZlloZnFxTDZEY0JfVFN5X25mcGpNYmhELVlnX2VlaGVtd1ZURWl1Y0xub2VmQnZ6cHBXaGJFTE1yUGxGLVh6QVprN05XUkVPVlRfWnVaZXpQSUZwUWpReWViNE1GTU9Oc0pnZWo4U3dDY1U?oc=5": {
   "first_seen": "2026-12-21T15:51:56Z",
   "title": "China eyes direct freight-train access at major ports by 2028: action plan"
@@ -5761,6 +5808,13 @@
   "scanned": 3,
   "title": "GB Railfreight will receive new intermodal wagons - Railvolution"
  },
+ "https://railway.supply/association-of-american-railroads-us-rail-traffic-intermodal": {
+  "desc": "Association of American Railroads data: U.S. volume rose 6.1% from a year earlier in the week to Dec. 26, all from intermodal. Carloads were flat.",
+  "first_seen": "2026-12-30T23:49:44Z",
+  "iana": [],
+  "scanned": 3,
+  "title": "Intermodal lifts weekly U.S. rail traffic 6.1% year on year - Railway Supply"
+ },
  "https://railway.supply/class-ii-railroads-may-count-as-small-businesses-at-stb": {
   "desc": "The Surface Transportation Board proposes treating Class II railroads as small businesses, alongside Class III, when it weighs how its rules affect them.",
   "first_seen": "2026-12-24T01:36:34Z",
@@ -5802,6 +5856,13 @@
   "iana": [],
   "scanned": 3,
   "title": "Manteca wants UP to help pay for Airport Way overpass - Railway Supply"
+ },
+ "https://railway.supply/norfolk-southern-sharonville-overseas-cargo": {
+  "desc": "Norfolk Southern sends overseas boxes from Elizabeth, N.J., and the West Coast to Sharonville, not Cincinnati's Gest Street. Customers must update billing.",
+  "first_seen": "2026-12-30T23:49:44Z",
+  "iana": [],
+  "scanned": 3,
+  "title": "Norfolk Southern moves some overseas cargo to Sharonville - Railway Supply"
  },
  "https://railway.supply/norfolk-southern-to-add-7-lanes-reopen-greencastle": {
   "desc": "Norfolk Southern will add seven intermodal lanes and move eight existing ones in January, when its Greencastle, Pennsylvania, terminal reopens.",
@@ -6636,6 +6697,13 @@
   "scanned": 3,
   "title": "Farmers and Unions Fight US Transcontinental Rail Merger"
  },
+ "https://streetinsider.com/Business+Wire/Werner%C2%AE+to+Release+Fourth+Quarter+and+Full+Year+2026+Earnings+and+Host+Earnings+Call+on+January+28%2C+2027/27527678.html": {
+  "desc": "",
+  "first_seen": "2026-12-30T23:49:44Z",
+  "iana": [],
+  "scanned": 3,
+  "title": "Werner\u00ae to Release Fourth Quarter and Full Year 2026 Earnings and Host Earnings Call on ..."
+ },
  "https://streetinsider.com/Press+Releases/Mark-It+Express+Names+Scott+Finlayson+Chief+Operating+Officer/27482380.html": {
   "desc": "",
   "first_seen": "2026-12-16T17:26:14Z",
@@ -7026,6 +7094,13 @@
   "iana": [],
   "scanned": 3,
   "title": "ENSCO to begin high-tonnage testing at Transportation Technology Center - Trains"
+ },
+ "https://trains.com/pro/freight/intermodal-boom-continues-to-lift-weekly-u-s-rail-traffic": {
+  "desc": "WASHINGTON, Dec. 30 \u2014 Another week of strong intermodal volume kept U.S. weekly rail traffic well above 2025 levels for the week ending Dec. 26, 2026. Overall volume for the week, as reported by the Association of American Railroads, was 416,075 carloads and intermodal units, an increase of 6.1% over the same week last year. The overall figure included 188,465 carloads,",
+  "first_seen": "2026-12-30T23:49:44Z",
+  "iana": [],
+  "scanned": 3,
+  "title": "Intermodal boom continues to lift weekly U.S. rail traffic - Trains Magazine"
  },
  "https://trains.com/pro/freight/intermodal/intermodal-demand-brings-container-congestion-at-southern-california-ports-analysis": {
   "desc": "LOS ANGELES, Dec. 11 \u2014 Southern California\u2019s ports are experiencing delays in container moves by rail as U.S. railroads deal with a surge in intermodal traffic. As of Dec. 9, the Port of Los Angeles reports that more than 17,000 containers were awaiting rail loading; more than 5,000 of those had been on the dock for more than nine days. The",
